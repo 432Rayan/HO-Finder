@@ -1,0 +1,1320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex">
+<title>HO Finder — Preview</title>
+<style>
+
+:root{
+  --page:#F6F4EF; --card:#FFFFFF; --text:#1F2A2E; --muted:#6B7A7A; --border:#E6E1D8;
+  --accent:#2F6B6B; --accent-text:#FFFFFF; --soft:#E6F0EE; --wa:#2E7D5B;
+  --err-bg:#FBEAEA; --err-text:#B85C5C; --warn-bg:#FBF3E2; --warn-text:#7A5A1E;
+  --pill-grey-bg:#ECECEA; --pill-grey-tx:#5F6B6B; --pill-green-bg:#E2F0E7; --pill-green-tx:#2E7D5B;
+  --pill-amber-bg:#F7ECD2; --pill-amber-tx:#8A6414; --header-bg:#F6F4EF;
+  --shadow:0 6px 24px rgba(31,42,46,.07);
+}
+body.dark{
+  --page:#141A1C; --card:#1E272A; --text:#EAF0ED; --muted:#9AA8A6; --border:#2E3A3D;
+  --accent:#7FB8B0; --accent-text:#12211F; --soft:#223330; --wa:#7BC9A3;
+  --err-bg:#3A2323; --err-text:#F0B4B4; --warn-bg:#38301C; --warn-text:#E8D9A8;
+  --pill-grey-bg:#2C3638; --pill-grey-tx:#B9C4C2; --pill-green-bg:#1F3A2C; --pill-green-tx:#8FD3AE;
+  --pill-amber-bg:#3D3319; --pill-amber-tx:#EBCB7E; --header-bg:#141A1C;
+  --shadow:0 6px 24px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--page);color:var(--text);font-size:16px;line-height:1.5;-webkit-text-size-adjust:100%}
+.wrap{max-width:480px;margin:0 auto;padding:0 16px calc(32px + env(safe-area-inset-bottom))}
+header.site{position:sticky;top:0;z-index:40;background:var(--header-bg);padding:14px 0 10px}
+.hrow{display:flex;align-items:center;justify-content:space-between;gap:12px}
+h1.title{font-size:22px;font-weight:700;letter-spacing:.1px;display:flex;align-items:center;gap:8px}
+h1.title svg{flex:none;color:var(--accent)}
+.subtitle{font-size:14px;color:var(--muted);margin-top:2px}
+.toggleBtn{height:44px;min-width:96px;padding:0 14px;border-radius:999px;border:1.5px solid var(--border);background:var(--card);color:var(--text);font:inherit;font-size:14px;font-weight:600;display:inline-flex;align-items:center;gap:7px;cursor:pointer;flex:none}
+.toggleBtn:active{opacity:.75}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px;box-shadow:var(--shadow);margin-top:16px}
+h2.sec{font-size:13px;font-weight:600;color:var(--muted);letter-spacing:.4px;text-transform:none;margin-bottom:12px}
+.btn{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:52px;border-radius:14px;font:inherit;font-size:16px;font-weight:600;cursor:pointer;text-decoration:none;border:none;padding:12px 16px;text-align:center}
+.btn:active{filter:brightness(.94)}
+.btn:disabled{opacity:.55;cursor:default}
+.btn-primary{background:var(--accent);color:var(--accent-text)}
+.btn svg{flex:none}
+.divider-or{display:flex;align-items:center;gap:10px;margin:14px 0;color:var(--muted);font-size:13px}
+.divider-or::before,.divider-or::after{content:"";flex:1;height:1px;background:var(--border)}
+label.fieldLabel{display:block;font-size:14px;font-weight:600;margin-bottom:7px}
+input.field{width:100%;height:52px;border:1.5px solid var(--border);border-radius:12px;padding:0 14px;font:inherit;font-size:16px;background:var(--card);color:var(--text)}
+input.field:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+.example{font-size:13px;color:var(--muted);margin-top:7px}
+.findBtn{margin-top:12px}
+.callout{border-radius:12px;padding:12px 14px;margin-top:14px;font-size:15px}
+.callout b{display:block;margin-bottom:2px}
+.callout.err{background:var(--err-bg);color:var(--err-text)}
+.callout.warn{background:var(--warn-bg);color:var(--warn-text)}
+.resultCard{border:2px solid var(--accent);background:var(--card)}
+.resultHead{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.office-name{font-size:20px;font-weight:700;line-height:1.3}
+.office-area{color:var(--muted);font-size:14px;margin-top:3px}
+.distPill{flex:none;background:var(--soft);color:var(--accent);font-weight:700;border-radius:999px;padding:5px 12px;font-size:13px;white-space:nowrap}
+body.dark .distPill{color:var(--accent)}
+.facts{margin-top:8px}
+.fact{padding:12px 0;border-bottom:1px solid var(--border)}
+.fact:last-child{border-bottom:none}
+.fact .k{font-size:13px;color:var(--muted)}
+.fact .v{font-size:16px;font-weight:600;margin-top:1px;word-break:break-word}
+.pill{display:inline-block;border-radius:999px;padding:4px 12px;font-size:14px;font-weight:700}
+.pill-teal{background:var(--soft);color:var(--accent)}
+body.dark .pill-teal{color:var(--accent)}
+.pill-green{background:var(--pill-green-bg);color:var(--pill-green-tx)}
+.pill-amber{background:var(--pill-amber-bg);color:var(--pill-amber-tx)}
+.pill-grey{background:var(--pill-grey-bg);color:var(--pill-grey-tx)}
+.actions{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.btn-call{background:var(--accent);color:var(--accent-text);min-height:50px;border-radius:12px}
+.btn-wa{background:var(--card);color:var(--wa);border:1.5px solid var(--wa);min-height:50px;border-radius:12px}
+.btn-map{background:transparent;color:var(--accent);min-height:50px;border-radius:12px;font-weight:600}
+.contactDiv{display:flex;align-items:center;gap:10px;margin-top:6px;color:var(--muted);font-size:13px;font-weight:600}
+.contactDiv::before,.contactDiv::after{content:"";flex:1;height:1px;background:var(--border)}
+.next{margin-top:14px;font-size:14px;color:var(--muted)}
+.searchSticky{position:sticky;top:76px;z-index:30;background:var(--card);padding:2px 0 10px}
+.searchRow{display:flex;align-items:center;gap:10px}
+.searchBox{position:relative;flex:1;min-width:0}
+.searchBox svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
+.searchBox input{width:100%;height:48px;border:1.5px solid var(--border);border-radius:12px;padding:0 40px 0 40px;font:inherit;font-size:16px;background:var(--card);color:var(--text)}
+.searchBox input:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+.clearBtn{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:40px;height:40px;border:none;background:transparent;color:var(--muted);font-size:20px;cursor:pointer;border-radius:50%;display:none;align-items:center;justify-content:center}
+.count{font-size:13px;color:var(--muted);white-space:nowrap}
+.list{margin-top:2px}
+.zh{font-size:12px;letter-spacing:1.2px;font-weight:700;color:var(--muted);padding:16px 2px 6px}
+.item{display:flex;align-items:center;gap:8px;width:100%;min-height:60px;text-align:left;background:transparent;border:none;border-bottom:1px solid var(--border);padding:10px 8px 10px 10px;font:inherit;color:var(--text);cursor:pointer;border-radius:6px}
+.item .nm{font-size:16px;font-weight:500;line-height:1.35}
+.item small{display:block;color:var(--muted);font-size:13px;font-weight:400;margin-top:1px}
+.item .chev{margin-left:auto;color:var(--muted);flex:none}
+.item.sel{background:var(--soft);box-shadow:inset 3px 0 0 var(--accent)}
+.item:active{background:var(--soft)}
+.empty{padding:20px 8px;color:var(--muted);font-size:15px;text-align:center}
+.sig{text-align:center;margin-top:24px;font-size:12px;color:var(--muted);letter-spacing:.4px}
+.previewTag{text-align:center;margin-top:6px;font-size:12px;color:var(--muted)}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="site">
+    <div class="hrow">
+      <h1 class="title"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"></path></svg><span>HO Finder</span></h1>
+      <button id="themeBtn" class="toggleBtn" type="button" aria-pressed="false"><span id="themeIcon" aria-hidden="true">☾</span><span id="themeLabel">Dark</span></button>
+    </div>
+    <p class="subtitle">Pick an office, or find the nearest one.</p>
+  </header>
+
+  <section class="card" aria-labelledby="locH">
+    <h2 class="sec" id="locH">Find the nearest HO</h2>
+    <button id="geoBtn" class="btn btn-primary" type="button">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2" fill="currentColor" stroke="none"></circle><circle cx="12" cy="12" r="7.5"></circle><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3"></path></svg>
+      <span id="geoLabel">Use my current location</span>
+    </button>
+    <div class="divider-or" aria-hidden="true">or</div>
+    <label class="fieldLabel" for="linkInput">Paste a Google Maps link, or type coordinates</label>
+    <input id="linkInput" class="field" type="text" inputmode="text" placeholder="Paste link here" autocomplete="off">
+    <p class="example">Example: 30.0444, 31.2357</p>
+    <button id="goBtn" class="btn btn-primary findBtn" type="button">Find HO</button>
+    <div id="errorBox" class="callout err" style="display:none" role="alert"><b id="errorTitle"></b><span id="errorMsg"></span></div>
+  </section>
+
+  <section id="resultBox" class="card resultCard" style="display:none" aria-labelledby="resH">
+    <h2 class="sec" id="resH">Nearest HO</h2>
+    <div id="hospNote" class="callout warn" style="display:none;margin:0 0 12px"></div>
+    <div class="resultHead">
+      <div>
+        <p class="office-name" id="officeName"></p>
+        <p class="office-area" id="officeArea"></p>
+      </div>
+      <span class="distPill" id="distPill"></span>
+    </div>
+    <div class="facts" id="factsBody"></div>
+    <div class="actions" id="actionsBox">
+      <a id="callBtn" class="btn btn-call" href="#"><svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24 11.4 11.4 0 0 0 3.57.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2z"></path></svg><span id="callLabel">Call the POC</span></a>
+      <a id="waBtn" class="btn btn-wa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.03a8.1 8.1 0 0 1-4.13-1.13l-.3-.18-3.12.82.83-3.04-.2-.31a8.08 8.08 0 0 1-1.24-4.28c0-4.47 3.64-8.11 8.16-8.11 4.47 0 8.11 3.64 8.11 8.11 0 4.47-3.64 8.12-8.11 8.12zm4.45-6.08c-.24-.12-1.35-.67-1.57-.74-.22-.08-.38-.12-.54.12-.16.25-.63.74-.77.9-.14.16-.29.18-.53.06-.24-.12-1.03-.38-1.96-1.21-.72-.65-1.21-1.44-1.35-1.68-.14-.25-.02-.38.11-.51.11-.11.24-.29.37-.43.12-.15.16-.25.24-.41.08-.16.04-.31-.02-.43-.06-.12-.54-1.32-.79-1.92-.21-.5-.42-.43-.58-.44h-.5c-.17 0-.44.06-.68.31-.24.25-.93.9-.93 2.2 0 1.29.94 2.54 1.07 2.72.13.18 1.85 2.82 4.48 3.96.63.27 1.11.43 1.5.56.63.2 1.2.17 1.65.1.5-.07 1.54-.74 1.76-1.36.22-.62.22-1.15.15-1.26-.07-.1-.26-.17-.5-.29z"></path></svg><span id="waLabel">WhatsApp the POC</span></a>
+      <a id="mapBtn" class="btn btn-map" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"></path></svg><span>Open HO on the map</span></a>
+    </div>
+    <p class="next" id="nextLine"></p>
+  </section>
+
+  <section class="card" aria-labelledby="browseH">
+    <h2 class="sec" id="browseH">Choose an HO</h2>
+    <div class="searchSticky">
+      <div class="searchRow">
+        <div class="searchBox">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4.3-4.3"></path></svg>
+          <input id="searchInput" type="search" placeholder="Search HO name" autocomplete="off" aria-label="Search HO name">
+          <button id="clearSearch" class="clearBtn" type="button" aria-label="Clear search" style="display: none;">×</button>
+        </div>
+        <span class="count" id="countLabel">70 HOs</span>
+      </div>
+    </div>
+    <div id="officeList" class="list"><div class="zh">Zone 1</div><button type="button" class="item" data-n="0"><span><span class="nm">Dar Al-Salam HO (جزيرة دار السلام)</span><small>Dar El Salam</small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="item" data-n="1"><span><span class="nm">Dar Al salam ( ابو اشرف)</span><small>Dar El Salam</small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="item" data-n="2"><span><span class="nm">Sheikh Zayed</span><small>Sheikh Zayed</small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="item" data-n="3"><span><span class="nm">Horas HO</span><small>6th Of October</small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="item" data-n="4"><span><span class="nm">Kafr Nassar</span><small>6th Of October</small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="item" data-n="5"><span><span class="nm">Kafr Ghataty</span><small>6th Of October</small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="item" data-n="6"><span><span class="nm">West Basaten</span><small>Al Maadi</small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="item" data-n="7"><span><span class="nm">East Basaten</span><small>Al Maadi</small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="item" data-n="8"><span><span class="nm">El Khabeery</span><small>Al Maadi</small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="item" data-n="9"><span><span class="nm">Maadi HO</span><small>Al Maadi</small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="item" data-n="10"><span><span class="nm">Saqr Qurish</span><small>Al Maadi</small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="item" data-n="11"><span><span class="nm">El Khalefa HO 1</span><small>El Sayyeda Aisha</small></span><span class="chev" aria-hidden="true">›</span></button><div class="zh">Zone 2</div><button type="button" class="item" data-n="12"><span><span class="nm">Dokki HO</span><small>Dokki</small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="item" data-n="13"><span><span class="nm">Agouza HO</span><small>Agouza</small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="item" data-n="14"><span><span class="nm">Qasr El Neel HO</span><small>Qasr El Neel</small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="item" data-n="15"><span><span class="nm">El Sayda Zeinab 3</span><small>El Sayeda Zayneb</small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="item" data-n="16"><span><span class="nm">Manial HO</span><small>Manial</small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="item" data-n="17"><span><span class="nm">Meet Okba HO</span><small>Meet Okba</small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="item" data-n="18"><span><span class="nm">Mohandesin HO</span><small>Mohandesin</small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="item" data-n="19"><span><span class="nm">Ard Al Lewa HO</span><small>Ard Al Lewa</small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="item" data-n="20"><span><span class="nm">Giza 1</span><small>Giza</small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="item" data-n="21"><span><span class="nm">Giza 4</span><small>Giza</small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="item" data-n="22"><span><span class="nm">Kafr Tohurmos</span><small>Kafr Tohurmos</small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="item" data-n="23"><span><span class="nm">Al Monib HO</span><small>Monib</small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="item" data-n="24"><span><span class="nm">Omranya HO</span><small>Omranya</small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="item" data-n="25"><span><span class="nm">Haram HO</span><small>Haram</small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="item" data-n="26"><span><span class="nm">Abo Atada HO</span><small>Abo Atada</small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="item" data-n="27"><span><span class="nm">Talbia HO</span><small>Talbia</small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="item" data-n="65"><span><span class="nm">Warraq El Arab HO</span><small>Warraq</small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="item" data-n="66"><span><span class="nm">Imbaba 2 HO</span><small>Imbaba</small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="item" data-n="67"><span><span class="nm">Madinet El Ommal - El Tahrir HO</span><small>Madinet El Ommal</small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="item" data-n="69"><span><span class="nm">El Hadary HO</span><small>Rod El Farag</small></span><span class="chev" aria-hidden="true">›</span></button><div class="zh">Zone 3</div><button type="button" class="item" data-n="28"><span><span class="nm">El Azbakya HO</span><small>Azbakya</small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="item" data-n="29"><span><span class="nm">Nasr City HO 1</span><small>Nasr City</small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="item" data-n="30"><span><span class="nm">مركز طبي مدينة الامل (Hagana HO)</span><small>Nasr City</small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="item" data-n="31"><span><span class="nm">Nasr city HO 2</span><small>Nasr City</small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="item" data-n="32"><span><span class="nm">Naser city HO7 مركز طبي الحي السابع</span><small>Nasr City</small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="item" data-n="33"><span><span class="nm">Sheraton HO / Alhaikstep</span><small>Sheraton</small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="item" data-n="34"><span><span class="nm">Beruit HO</span><small>Helioplis</small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="item" data-n="35"><span><span class="nm">Almaza HO</span><small>Masr El Gdeda</small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="item" data-n="36"><span><span class="nm">El Nozha El Gededa</span><small>El Nozha El Gededa</small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="item" data-n="37"><span><span class="nm">El Zayton 1</span><small>El Zayton</small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="item" data-n="38"><span><span class="nm">5th settlement HO</span><small>The 5th settlement</small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="item" data-n="39"><span><span class="nm">3rd settlement HO</span><small>3rd settlement</small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="item" data-n="40"><span><span class="nm">1st settlement HO</span><small>1st settlement</small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="item" data-n="41"><span><span class="nm">Mokkatam HO</span><small>Mokkatam</small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="item" data-n="42"><span><span class="nm">Al Hay El Tarfehy</span><small>Obour</small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="item" data-n="43"><span><span class="nm">Al Hay El Tany</span><small>Obour</small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="item" data-n="44"><span><span class="nm">El Darb El Ahmar HO</span><small>El Darb El Ahmar</small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="item" data-n="45"><span><span class="nm">Shobra HO</span><small>Shobra</small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="item" data-n="46"><span><span class="nm">El Zawya El Hamra HO 2</span><small>El Zawya El Hamra</small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="item" data-n="47"><span><span class="nm">Amirya HO</span><small>Amirya</small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="item" data-n="48"><span><span class="nm">El Nozha HO (Al Mahkmaa) HO</span><small>El Nozha</small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="item" data-n="49"><span><span class="nm">1st Koba HO</span><small>El kobba</small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="item" data-n="50"><span><span class="nm">2nd Koba HO</span><small>El kobba</small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="item" data-n="51"><span><span class="nm">El Khaleeg El Masry</span><small>El kobba</small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="item" data-n="52"><span><span class="nm">El Demerdash</span><small>El Demerdash</small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="item" data-n="53"><span><span class="nm">El waily el kebeer HO</span><small>El waily</small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="item" data-n="54"><span><span class="nm">Abasya HO</span><small>Abasya</small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="item" data-n="55"><span><span class="nm">Fagala HO</span><small>Fagala</small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="item" data-n="56"><span><span class="nm">Madinaty HO</span><small>Madinaty</small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="item" data-n="57"><span><span class="nm">Al Shorouk 100m HO</span><small>Al shorouk</small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="item" data-n="58"><span><span class="nm">مركز طبي الحي الاول مدينة بدر</span><small>Badr</small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="item" data-n="59"><span><span class="nm">Carga at the Airport</span><small>Airport</small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="item" data-n="60"><span><span class="nm">Mataria 2 Health Office</span><small>Mataria</small></span><span class="chev" aria-hidden="true">›</span></button><div class="zh">Zone 4</div><button type="button" class="item" data-n="61"><span><span class="nm">Smouha health office</span><small>Smouha</small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="item" data-n="62"><span><span class="nm">Babes 2 HO</span><small>Babes</small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="item" data-n="63"><span><span class="nm">Sidi Gaber HO</span><small>Sidi Gaber</small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="item" data-n="64"><span><span class="nm">Moharram Bey HO</span><small>Moharram Bey</small></span><span class="chev" aria-hidden="true">›</span></button><button type="button" class="item" data-n="68"><span><span class="nm">Health Bureau - El Ibrahimeya</span><small>Ibrahimeya</small></span><span class="chev" aria-hidden="true">›</span></button></div>
+  </section>
+
+  <p class="sig">Rayan</p>
+  <p class="previewTag">Preview copy — your live site is unchanged.</p>
+</div>
+<script>
+const OFFICES = [{
+  "zone": "Zone 1",
+  "nb": "Dar El Salam",
+  "name": "Dar Al-Salam HO (جزيرة دار السلام)",
+  "worker": "Mahmoud",
+  "phone": "01118373300",
+  "comm": 100,
+  "fam": "No",
+  "map": "https://maps.google.com/?q=%D9%85%D9%83%D8%AA%D8%A8+%D8%A7%D9%84%D8%B5%D8%AD%D8%A9+%D8%AF%D8%A7%D8%B1+%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85,+Athar+an+Nabi,+Old+Cairo,+Cairo+Governorate&ftid=0x145847db0295b9a7:0xcb2bc10affcef547&hl=en&gl=uk&shorturl=1",
+  "lat": 29.98431,
+  "lng": 31.237211
+}, {
+  "zone": "Zone 1",
+  "nb": "Dar El Salam",
+  "name": "Dar Al salam ( ابو اشرف)",
+  "worker": "Nasra",
+  "phone": "01007370933",
+  "comm": 100,
+  "fam": "No",
+  "map": "https://www.google.com/maps/place/%D8%A3%D8%A8%D9%88+%D8%A8%D9%83%D8%B1+%D8%A7%D9%84%D8%B5%D8%AF%D9%8A%D9%82%D8%8C+%D8%AF%D8%A7%D8%B1+%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%D8%8C+%D9%82%D8%B3%D9%85+%D8%AF%D8%A7%D8%B1+%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%D8%8C+%D9%85%D8%AD%D8%A7%D9%81%D8%B8%D8%A9+%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9%E2%80%AC+4224215%E2%80%AD/data=!4m6!3m5!1s0x14584778011d4b81:0x6b240bd9c580cc2a!7e2!8m2!3d29.9877947!4d31.2513996?utm_source=mstt_1&entry=gps&g_ep=CAESCTExLjc5LjMwMRgAIIgnKgBCAkVH",
+  "lat": 29.987795,
+  "lng": 31.2514
+}, {
+  "zone": "Zone 1",
+  "nb": "Sheikh Zayed",
+  "name": "Sheikh Zayed",
+  "worker": "Ahmed",
+  "phone": "01129300407",
+  "comm": 100,
+  "fam": "No",
+  "map": "https://maps.google.com/?q=2XXH+FCG+%D9%85%D9%83%D8%AA%D8%A8+%D8%B5%D8%AD%D9%87+%D8%A7%D9%84%D8%B4%D9%8A%D8%AE+%D8%B2%D8%A7%D9%8A%D8%AF%D8%8C+%D8%A7%D9%84%D8%B4%D8%A8%D8%A7%D8%A8%D8%8C+%D9%82%D8%B3%D9%85+%D8%A7%D9%84%D8%B4%D9%8A%D8%AE+%D8%B2%D8%A7%D9%8A%D8%AF%D8%8C,+Sheikh+Zayed+City,+Giza+Governorate+12411&ftid=0x1458599d70ed1f71:0x5d7956cdf797a525&hl=en-SA&gl=sa&entry=gps&lucs=,94201169,47071704,47069508&g_ep=CAISDDYuOTAuMi4yMTg5MBgAIJ6dCiobLDk0MjAxMTY5LDQ3MDcxNzA0LDQ3MDY5NTA4QgJFRw%3D%3D&g_st=iwb",
+  "lat": 30.048625,
+  "lng": 30.978719
+}, {
+  "zone": "Zone 1",
+  "nb": "6th Of October",
+  "name": "Horas HO",
+  "worker": "Ahmed Mansour",
+  "phone": "01141820593",
+  "comm": 150,
+  "worker2": "Ahmed Monsef",
+  "phone2": "01063493598",
+  "fam": "No",
+  "map": "https://maps.app.goo.gl/cRYYxQNgnf9yVfs18?g_st=ic",
+  "lat": 29.95017,
+  "lng": 30.97263
+}, {
+  "zone": "Zone 1",
+  "nb": "6th Of October",
+  "name": "Kafr Nassar",
+  "worker": "Ahmed Hasanen",
+  "phone": "01012391317",
+  "comm": 100,
+  "fam": "",
+  "map": "https://www.google.com/maps/place/X4RM%2BP38+Health+Office+Kafr+Nassar,+Kafr+Nassar,+Al+Haram,+Giza+Governorate+3550201/data=!4m2!3m1!1s0x145845aa244f8013:0x33b7ae216b781698?utm_source=mstt_1&entry=gps&coh=192189&g_ep=CAESCjExLjEyNi4xMDMYACDXggMqSCw5NDIxMjQ5Niw5NDIwNzUwNiw5NDIwODUwNiw5NDIxNzUyMyw5NDIxODY1Myw0NzA4NzExOCw0NzA4NDM5Myw5NDIxMzIwMEICRUc%3D",
+  "lat": 29.934291,
+  "lng": 30.917595
+}, {
+  "zone": "Zone 1",
+  "nb": "6th Of October",
+  "name": "Kafr Ghataty",
+  "worker": "Hanan",
+  "phone": "01119957850",
+  "comm": null,
+  "fam": "",
+  "map": "https://www.google.com/maps/place/X4XF%2BVHX+Kafr+Ghatati+Primary+Health+Care,+Kafr+Nassar,+Al+Haram,+Giza+Governorate+3552010/data=!4m2!3m1!1s0x1458457537b79131:0xc90b9b91de1585c1?utm_source=mstt_1&entry=gps&coh=192189&g_ep=CAESCjExLjEyNi4xMDMYACDXggMqSCw5NDIxMjQ5Niw5NDIwNzUwNiw5NDIwODUwNiw5NDIxNzUyMyw5NDIxODY1Myw0NzA4NzExOCw0NzA4NDM5Myw5NDIxMzIwMEICRUc%3D",
+  "lat": 29.934291,
+  "lng": 30.917595
+}, {
+  "zone": "Zone 1",
+  "nb": "Al Maadi",
+  "name": "West Basaten",
+  "worker": "M. Shalaby",
+  "phone": "01128362663",
+  "comm": 100,
+  "fam": "No",
+  "map": "https://www.google.com/maps/place/Health+Bureau+-+West+El+Basateen,+60+%D8%B4+%D8%A7%D9%84%D8%A8%D8%B3%D8%A7%D8%AA%D9%8A%D9%86%D8%8C+Al+Basatin+Al+Gharbeyah,+El+Basatin,+Cairo+Governorate+4232054%E2%80%AD/data=!4m2!3m1!1s0x14583880d3eaef89:0x3287e4b00a8b307?utm_source=mstt_1&entry=gps&g_ep=CAESCTExLjUxLjcwNBgAIP___________wEqAEICRUc%3D",
+  "lat": 29.967551,
+  "lng": 31.258423
+}, {
+  "zone": "Zone 1",
+  "nb": "Al Maadi",
+  "name": "East Basaten",
+  "worker": "A. Amin",
+  "phone": "01550792401",
+  "comm": null,
+  "fam": "",
+  "map": "https://www.google.com/maps/place/Health+Bureau+-+West+El+Basateen,+60+%D8%B4+%D8%A7%D9%84%D8%A8%D8%B3%D8%A7%D8%AA%D9%8A%D9%86%D8%8C+Al+Basatin+Al+Gharbeyah,+El+Basatin,+Cairo+Governorate+4232054%E2%80%AD/data=!4m2!3m1!1s0x14583880d3eaef89:0x3287e4b00a8b307?utm_source=mstt_1&entry=gps&coh=192189&g_ep=CAESCjExLjEyNi4xMDMYACCIJypILDk0MjEyNDk2LDk0MjA3NTA2LDk0MjA4NTA2LDk0MjE3NTIzLDk0MjE4NjUzLDQ3MDg3MTE4LDQ3MDg0MzkzLDk0MjEzMjAwQgJFRw%3D%3D",
+  "lat": 29.967551,
+  "lng": 31.258423
+}, {
+  "zone": "Zone 1",
+  "nb": "Al Maadi",
+  "name": "El Khabeery",
+  "worker": "Habib erian",
+  "phone": "01275505151",
+  "comm": 100,
+  "fam": "No",
+  "map": "https://www.google.com/maps/place/Health+Bureau+-+Maadi+El+Khabeery/@29.9675189,31.2584192,15z/data=!4m5!3m4!1s0x0:0xff0c5d324e95b4bc!8m2!3d29.9652987!4d31.2534294?shorturl=1",
+  "lat": 29.965299,
+  "lng": 31.253429
+}, {
+  "zone": "Zone 1",
+  "nb": "Al Maadi",
+  "name": "Maadi HO",
+  "worker": "Mohamed",
+  "phone": "01115219493",
+  "comm": 100,
+  "fam": "",
+  "map": "https://www.google.com/maps/place/%D9%85%D9%83%D8%AA%D8%A8+%D8%B5%D8%AD%D8%A9+%D8%A7%D9%84%D9%85%D8%B9%D8%A7%D8%AF%D9%89%D8%8C+1+%D9%85%D9%8A%D8%AF%D8%A7%D9%86+%D8%A7%D9%84%D8%AA%D8%B9%D8%A7%D9%88%D9%86%D8%8C+%D8%B9%D8%B2%D8%A8%D8%A9+%D9%86%D8%A7%D9%81%D8%B9%D8%8C+%D9%82%D8%B3%D9%85+%D8%A7%D9%84%D9%85%D8%B9%D8%A7%D8%AF%D9%8A%D8%8C+%D9%85%D8%AD%D8%A7%D9%81%D8%B8%D8%A9+%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9%E2%80%AC+4212160%E2%80%AD/data=!4m2!3m1!1s0x1458478b0ae8888f:0x7e3c51931473bc67?utm_source=mstt_1&entry=gps&g_ep=CAESCTExLjc5LjMwMRgAINeCAyoAQgJFRw%3D%3D",
+  "lat": 29.967551,
+  "lng": 31.258423
+}, {
+  "zone": "Zone 1",
+  "nb": "Al Maadi",
+  "name": "Saqr Qurish",
+  "worker": "A. Abdallah",
+  "phone": "01124393959",
+  "comm": 100,
+  "fam": "No",
+  "map": "https://www.google.com/maps/place/X7PP%2BF92+%D8%A7%D9%84%D9%85%D8%B1%D9%83%D8%B2+%D8%A7%D9%84%D8%B5%D8%AD%D9%89+%D8%A7%D9%84%D8%AD%D8%B6%D8%B1%D9%89,+El-Basatin+Sharkeya,+El+Basatin,+Cairo+Governorate+4234611%E2%80%AD/data=!4m6!3m5!1s0x145839aa0ba523b9:0x4f72d9f942cba072!7e2!8m2!3d29.986125899999998!4d31.285892699999998?utm_source=mstt_1&entry=gps&coh=192189&g_ep=CAESCjExLjEyNi4xMDMYACCIJypILDk0MjEyNDk2LDk0MjA3NTA2LDk0MjA4NTA2LDk0MjE3NTIzLDk0MjE4NjUzLDQ3MDg3MTE4LDQ3MDg0MzkzLDk0MjEzMjAwQgJFRw%3D%3D",
+  "lat": 29.986126,
+  "lng": 31.285893
+}, {
+  "zone": "Zone 1",
+  "nb": "El Sayyeda Aisha",
+  "name": "El Khalefa HO 1",
+  "worker": "Ashraf",
+  "phone": "01158198170",
+  "comm": 150,
+  "fam": "No",
+  "map": "https://www.google.com/maps/place/Health+Bureau+-+El+Khalifa+1/@30.027216,31.2534993,17z/data=!3m1!4b1!4m5!3m4!1s0x145840ab6477ce7f:0x87651bca581e9f56!8m2!3d30.027216!4d31.255688?shorturl=1",
+  "lat": 30.027216,
+  "lng": 31.255688
+}, {
+  "zone": "Zone 2",
+  "nb": "Dokki",
+  "name": "Dokki HO",
+  "worker": "Mohamed El Sayed",
+  "phone": "01010069533",
+  "comm": 200,
+  "fam": "No",
+  "map": "https://www.google.com/maps/place/Health+Bureau+-+Dokki/@30.0397328,31.2112284,17z/data=!3m1!4b1!4m5!3m4!1s0x1458412b301f8ad7:0x234902b32343e9f5!8m2!3d30.0397328!4d31.2134171?shorturl=1",
+  "lat": 30.039733,
+  "lng": 31.213417
+}, {
+  "zone": "Zone 2",
+  "nb": "Agouza",
+  "name": "Agouza HO",
+  "worker": "Ahmed Momtaz",
+  "phone": "01111392949",
+  "comm": 200,
+  "fam": "No",
+  "map": "https://www.google.com/maps/place/%D9%85%D9%83%D8%AA%D8%A8+%D8%A7%D9%84%D8%B5%D8%AD%D8%A9+%D8%A7%D9%84%D8%B9%D8%AC%D9%88%D8%B2%D8%A9+Agouza+health+office%E2%80%AD/@30.0600995,31.1965939,14z/data=!4m5!3m4!1s0x1458411f818e6733:0xcb54fd537fe1c07f!8m2!3d30.0600995!4d31.2141034?shorturl=1",
+  "lat": 30.060099,
+  "lng": 31.214103
+}, {
+  "zone": "Zone 2",
+  "nb": "Qasr El Neel",
+  "name": "Qasr El Neel HO",
+  "worker": "Hamdy",
+  "phone": "01094991211",
+  "comm": 250,
+  "fam": "No",
+  "map": "https://www.google.com/maps/place/%D9%85%D9%83%D8%AA%D8%A8+%D8%B5%D8%AD%D8%A9+-+%D9%82%D8%B5%D8%B1+%D8%A7%D9%84%D9%86%D9%8A%D9%84%E2%80%AD/@30.0343673,31.2357931,17z/data=!3m1!4b1!4m5!3m4!1s0x145840caeeb28409:0xf79741f206f06870!8m2!3d30.0343673!4d31.2379818?shorturl=1",
+  "lat": 30.034367,
+  "lng": 31.237982
+}, {
+  "zone": "Zone 2",
+  "nb": "El Sayeda Zayneb",
+  "name": "El Sayda Zeinab 3",
+  "worker": "Karim",
+  "phone": "01156163743",
+  "comm": 100,
+  "fam": "",
+  "map": "https://www.google.com/maps/place/Health+Bureau+-+El+Sayeda+Zeinab+3/@30.0343855,31.2353798,17z/data=!3m1!4b1!4m6!3m5!1s0x145840caeeb28409:0x7ff471d022723002!8m2!3d30.0343855!4d31.2379547!16s%2Fg%2F12mkw0bq2?entry=tts&g_ep=EgoyMDI1MDExMC4wIPu8ASoASAFQAw%3D%3D",
+  "lat": 30.034385,
+  "lng": 31.237955
+}, {
+  "zone": "Zone 2",
+  "nb": "Manial",
+  "name": "Manial HO",
+  "worker": "Ayman",
+  "phone": "01124145294",
+  "comm": 0,
+  "fam": "No",
+  "map": "https://maps.google.com/maps?cid=17285853972860434663&entry=gps",
+  "lat": 30.022183,
+  "lng": 31.22713
+}, {
+  "zone": "Zone 2",
+  "nb": "Meet Okba",
+  "name": "Meet Okba HO",
+  "worker": "Amr",
+  "phone": "01120109500",
+  "comm": 150,
+  "fam": "No",
+  "map": "https://www.google.com/maps/place/%D9%85%D9%83%D8%AA%D8%A8+%D8%B5%D8%AD%D8%A9+%D9%85%D9%8A%D8%AA+%D8%B9%D9%82%D8%A8%D8%A9+Health+Office+Meet+Okba%E2%80%AD/@30.0689932,31.195152,15z/data=!4m6!3m5!1s0x14584114bdd2f321:0x5862d74cf9bcbf76!8m2!3d30.0689932!4d31.195152!16s%2Fg%2F11g68_qctd?coh=164777&entry=tt&shorturl=1",
+  "lat": 30.068993,
+  "lng": 31.195152
+}, {
+  "zone": "Zone 2",
+  "nb": "Mohandesin",
+  "name": "Mohandesin HO",
+  "worker": "shadad",
+  "phone": "01012026460",
+  "comm": 200,
+  "fam": "No",
+  "map": "https://www.google.com/maps/place/Health+Bearu+Mohandesin/@30.0544757,31.1978168,15z/data=!4m6!3m5!1s0x14584139c495f26f:0x38e4828502c25553!8m2!3d30.0544757!4d31.1978168!16s%2Fg%2F11dzz61y6f?coh=164777&entry=tt&shorturl=1",
+  "lat": 30.054476,
+  "lng": 31.197817
+}, {
+  "zone": "Zone 2",
+  "nb": "Ard Al Lewa",
+  "name": "Ard Al Lewa HO",
+  "worker": "Nabil",
+  "phone": "01118400090",
+  "comm": 200,
+  "fam": "No",
+  "map": "https://www.google.com/maps/place/%D9%85%D9%83%D8%AA%D8%A8+%D8%A7%D9%84%D8%B5%D8%AD%D8%A9+%D8%A8%D8%A3%D8%B1%D8%B6+%D8%A7%D9%84%D9%84%D9%88%D8%A7%D8%A1%E2%80%AD/@30.057611,31.188138,15z/data=!4m6!3m5!1s0x1458415b45c9cb67:0xd3958a7c2033d1ad!8m2!3d30.057611!4d31.188138!16s%2Fg%2F11s5qpnhk3?coh=164777&entry=tt&shorturl=1",
+  "lat": 30.057611,
+  "lng": 31.188138
+}, {
+  "zone": "Zone 2",
+  "nb": "Giza",
+  "name": "Giza 1",
+  "worker": "Sherif",
+  "phone": "01004829020",
+  "comm": null,
+  "fam": "",
+  "map": "https://www.google.com/maps/place/%D9%85%D9%83%D8%AA%D8%A8+%D8%B5%D8%AD%D8%A9+-+%D8%A7%D9%84%D8%AC%D9%8A%D8%B2%D8%A9+1%E2%80%AD/@30.0164367,31.2126823,17z/data=!3m1!4b1!4m6!3m5!1s0x145846e37aab7675:0x632051d635653180!8m2!3d30.0164367!4d31.2152572!16s%2Fg%2F1hc1f2dg1?entry=tts&g_ep=EgoyMDI1MDExMC4wIPu8ASoASAFQAw%3D%3D",
+  "lat": 30.016437,
+  "lng": 31.215257
+}, {
+  "zone": "Zone 2",
+  "nb": "Giza",
+  "name": "Giza 4",
+  "worker": "Aly elkatep",
+  "phone": "01221209750",
+  "comm": 100,
+  "fam": "",
+  "map": "https://www.google.com/maps/place/X6X6%2BRJ4+%D9%85%D9%83%D8%AA%D8%A8+%D8%B5%D8%AD%D8%A9+%D8%AC%D9%8A%D8%B2%D8%A9+%D8%B1%D8%A7%D8%A8%D8%B9,+%D8%A3%D9%8A%D9%85%D9%86%D8%8C+%D8%B3%D8%A7%D9%82%D9%8A%D8%A9+%D9%85%D9%83%D9%8A%D8%8C+%D9%82%D8%B3%D9%85+%D8%A7%D9%84%D8%AC%D9%8A%D8%B2%D8%A9%D8%8C+%D9%85%D8%AD%D8%A7%D9%81%D8%B8%D8%A9+%D8%A7%D9%84%D8%AC%D9%8A%D8%B2%D8%A9+3723518%E2%80%AD/data=!4m2!3m1!1s0x145847838319ff3b:0xee4d82be2f0633e4?utm_source=mstt_1&entry=gps&g_ep=CAESCTExLjc5LjMwMRgAIIgnKgBCAkVH",
+  "lat": 30.01002,
+  "lng": 31.202088
+}, {
+  "zone": "Zone 2",
+  "nb": "Kafr Tohurmos",
+  "name": "Kafr Tohurmos",
+  "worker": "Refaat",
+  "phone": "01111066288",
+  "comm": null,
+  "fam": "",
+  "map": "https://www.google.com/maps/place/%D9%85%D8%B1%D9%83%D8%B2+%D8%B7%D8%A8+%D8%A7%D8%B3%D8%B1%D9%87+%D9%83%D9%81%D8%B1+%D8%B7%D9%87%D8%B1%D9%85%D8%B3%E2%80%AD/@30.0164589,31.1746617,17z/data=!4m6!3m5!1s0x1458468310a34a07:0x9f3cfbafd0415048!8m2!3d30.0164589!4d31.1746617!16s%2Fg%2F11dxkc4jp6?entry=tts&g_ep=EgoyMDI1MDExMC4wIPu8ASoASAFQAw%3D%3D",
+  "lat": 30.016459,
+  "lng": 31.174662
+}, {
+  "zone": "Zone 2",
+  "nb": "Monib",
+  "name": "Al Monib HO",
+  "worker": "Emad",
+  "phone": "010116800514",
+  "comm": 100,
+  "fam": "",
+  "map": "https://www.google.com/maps/place/%D8%B9%D9%8A%D8%A7%D8%AF%D9%87+%D8%A7%D9%84%D8%AF%D9%83%D8%AA%D9%88%D8%B1%D9%87+%D9%87%D9%86%D8%A7%D8%A1+%D8%B3%D9%8A%D8%AF+%D8%A7%D8%B3%D8%AA%D8%B4%D8%A7%D8%B1%D9%8A+%D8%A7%D9%85%D8%B1%D8%A7%D8%B6+%D8%B5%D8%AF%D8%B1%D9%8A%D9%87+%D9%88%D8%A8%D8%A7%D8%B7%D9%86%D9%87%D8%8C+%D8%A7%D9%84%D9%85%D8%AF%D8%B1%D8%B3%D8%A9%D8%8C+%D8%AA%D8%B1%D8%B3%D8%A7%D8%8C+%D9%82%D8%B3%D9%85+%D8%A7%D9%84%D8%AC%D9%8A%D8%B2%D8%A9%D8%8C+%D9%85%D8%AD%D8%A7%D9%81%D8%B8%D8%A9+%D8%A7%D9%84%D8%AC%D9%8A%D8%B2%D8%A9+3720640%E2%80%AD/data=!4m6!3m5!1s0x1458471f7d8c53a5:0xacec15af009d0c1f!7e2!8m2!3d29.9799077!4d31.209846499999998?utm_source=mstt_1&entry=gps&g_ep=CAESCTExLjc5LjMwMRgAINeCAyoAQgJFRw%3D%3D",
+  "lat": 29.979908,
+  "lng": 31.209846
+}, {
+  "zone": "Zone 2",
+  "nb": "Omranya",
+  "name": "Omranya HO",
+  "worker": "",
+  "phone": "",
+  "comm": null,
+  "fam": "",
+  "map": "https://www.google.com/maps/place/X6V3%2BC9V+%D9%85%D8%B1%D9%83%D8%B2+%D8%A7%D9%84%D8%B1%D8%B9%D8%A7%D9%8A%D8%A9+%D8%A7%D9%84%D8%B5%D8%AD%D9%8A%D8%A9+%D8%A7%D9%84%D8%A3%D9%88%D9%84%D9%8A%D8%A9+%D8%A8%D8%A7%D9%84%D8%B9%D9%85%D8%B1%D8%A7%D9%86%D9%8A%D8%A9%D8%8C+%D8%A7%D9%84%D9%82%D8%B5%D8%A8%D8%AC%D9%8A%D8%8C+%D8%A7%D9%84%D8%B9%D9%85%D8%B1%D8%A7%D9%86%D9%8A%D8%A9+%D8%A7%D9%84%D8%BA%D8%B1%D8%A8%D9%8A%D8%A9%D8%8C+%D9%82%D8%B3%D9%85+%D8%A7%D9%84%D8%B9%D9%85%D8%B1%D8%A7%D9%86%D9%8A%D8%A9%D8%8C+%D9%85%D8%AD%D8%A7%D9%81%D8%B8%D8%A9+%D8%A7%D9%84%D8%AC%D9%8A%D8%B2%D8%A9+3543377%E2%80%AD/data=!4m2!3m1!1s0x1458465a46335d2b:0xb0a4461d9467de2a?utm_source=mstt_1&entry=gps&g_ep=CAESCTExLjc5LjMwMRgAINeCAyoAQgJFRw%3D%3D",
+  "lat": 30.005202,
+  "lng": 31.189406
+}, {
+  "zone": "Zone 2",
+  "nb": "Haram",
+  "name": "Haram HO",
+  "worker": "Dr Ahmed",
+  "phone": "",
+  "comm": null,
+  "fam": "No",
+  "map": "https://www.google.com/maps/place/%D8%A7%D9%84%D8%A7%D8%AF%D8%A7%D8%B1%D8%A9+%D8%A7%D9%84%D8%B5%D8%AD%D9%8A%D8%A9+%D8%A8%D8%A7%D9%84%D8%B9%D9%85%D8%B1%D8%A7%D9%86%D9%8A%D8%A9+-+%D9%85%D9%83%D8%AA%D8%A8+%D8%A7%D9%84%D8%B5%D8%AD%D8%A9%E2%80%AD/@30.0052017,31.189406,17z/data=!3m1!4b1!4m6!3m5!1s0x1458468a167e5913:0x1f6c8e2109e2b6c5!8m2!3d30.0052017!4d31.189406!16s%2Fg%2F11c1szd014?hl=en-EG&shorturl=1",
+  "lat": 30.005202,
+  "lng": 31.189406
+}, {
+  "zone": "Zone 2",
+  "nb": "Abo Atada",
+  "name": "Abo Atada HO",
+  "worker": "Ahmed ali",
+  "phone": "01150260421",
+  "comm": null,
+  "fam": "",
+  "map": "https://www.google.com/maps/place/26C2%2BPRQ+%D9%85%D9%83%D8%AA%D8%A8+%D8%B5%D8%AD%D8%A9+%D8%A7%D8%A8%D9%88+%D9%82%D8%AA%D8%A7%D8%AF%D9%87+(+%D8%AC%D8%A7%D9%85%D8%B9+%D8%A7%D8%A8%D9%88+%D9%82%D8%AA%D8%A7%D8%AF%D9%87+%D8%A7%D9%84%D8%B6%D8%B1%D9%8A%D8%AD+),+Ahmed+Zewail,+Boulaq+Ad+Dakrour,+Boulaq+Al+Dakrour,+Giza+Governorate+3716161%E2%80%AD/data=!4m2!3m1!1s0x1458477b815e760f:0xf46353210a207a15?utm_source=mstt_1&entry=gps&g_ep=CAESCTExLjc5LjMwMRgAINeCAyoAQgJFRw%3D%3D",
+  "lat": 29.999991,
+  "lng": 31.176124
+}, {
+  "zone": "Zone 2",
+  "nb": "Talbia",
+  "name": "Talbia HO",
+  "worker": "Mohamed Adel",
+  "phone": "01112624015",
+  "comm": null,
+  "fam": "Yes",
+  "map": "https://maps.google.com/?q=%D9%85%D8%B1%D9%83%D8%B2+%D8%A7%D9%84%D8%B1%D8%B9%D8%A7%D9%8A%D8%A9+%D8%A7%D9%84%D8%B5%D8%AD%D9%8A%D8%A9+%D8%A7%D9%84%D8%A3%D9%88%D9%84%D9%8A%D8%A9+%D8%A8%D8%A7%D9%84%D8%B7%D8%A7%D9%84%D8%A8%D9%8A%D8%A9,+Al+Haram,+Al+Omraneyah+Al+Gharbeyah,+El+Omraniya,+Giza+Governorate+3546220&ftid=0x1458468a14b52f9d:0xb1b4a1837495c4df",
+  "lat": 30.005232,
+  "lng": 31.189402
+}, {
+  "zone": "Zone 3",
+  "nb": "Azbakya",
+  "name": "El Azbakya HO",
+  "worker": "Garges Sobhy",
+  "phone": "01221441429",
+  "comm": 150,
+  "fam": "No",
+  "map": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x145840917027da05:0x6a91371ceb228067?utm_source=mstt_1",
+  "lat": 30.058436,
+  "lng": 31.246434
+}, {
+  "zone": "Zone 3",
+  "nb": "Nasr City",
+  "name": "Nasr City HO 1",
+  "worker": "Badr",
+  "phone": "01274466535",
+  "comm": 100,
+  "fam": "No",
+  "map": "https://maps.google.com/maps?cid=15537173968629668210&entry=gps",
+  "lat": 30.067928,
+  "lng": 31.323518
+}, {
+  "zone": "Zone 3",
+  "nb": "Nasr City",
+  "name": "مركز طبي مدينة الامل (Hagana HO)",
+  "worker": "Sayed",
+  "phone": "01008034300",
+  "comm": 100,
+  "fam": "",
+  "map": "https://www.google.com/maps/place/396J%2BVF6+Al+Haganah+Health+Bureau,+Al+Markaz+Al+Tebi,+Madinat+Al-Amal,+Nasr+City,+Cairo+Governorate+4454006/data=!4m2!3m1!1s0x14583d94702ab635:0xc4bff76211a58762?utm_source=mstt_1&entry=gps&g_ep=CAESCTExLjc5LjMwMRgAIIgnKgBCAkVH",
+  "lat": 30.067928,
+  "lng": 31.323518
+}, {
+  "zone": "Zone 3",
+  "nb": "Nasr City",
+  "name": "Nasr city HO 2",
+  "worker": "Talaat",
+  "phone": "01151190109",
+  "comm": 200,
+  "fam": "No",
+  "map": "https://www.google.com/maps/place/6th+District+Medical+Centre,+Al+Hay+as+Sades,+Nasr+City,+Cairo+Governorate+4432032/data=!4m2!3m1!1s0x14583ef9ea0a17c7:0xabe7101f19574148?utm_source=mstt_1&entry=gps&g_ep=CAESCTExLjYwLjcwMxgAIIgnKgBCAkVH",
+  "lat": 30.067928,
+  "lng": 31.323518
+}, {
+  "zone": "Zone 3",
+  "nb": "Nasr City",
+  "name": "Naser city HO7 مركز طبي الحي السابع",
+  "worker": "Nagy",
+  "phone": "01222821723",
+  "comm": 150,
+  "fam": "No",
+  "map": "https://maps.google.com/maps?q=30.053265,31.335167",
+  "lat": 30.067928,
+  "lng": 31.323518
+}, {
+  "zone": "Zone 3",
+  "nb": "Sheraton",
+  "name": "Sheraton HO / Alhaikstep",
+  "worker": "Sherif",
+  "phone": "01115010205",
+  "comm": 200,
+  "fam": "No",
+  "map": "https://maps.google.com/?q=30.1410960,31.4240680&entry=gps&lucs=,94275415,94284505,94224825,94227247,94227248,94231188,94280568,47071704,47069508,94218641,94282134,94203019,47084304,94286869&g_ep=CAISEjI1LjQ3LjAuODMzNTQyOTMwMBgAINeCAyp-LDk0Mjc1NDE1LDk0Mjg0NTA1LDk0MjI0ODI1LDk0MjI3MjQ3LDk0MjI3MjQ4LDk0MjMxMTg4LDk0MjgwNTY4LDQ3MDcxNzA0LDQ3MDY5NTA4LDk0MjE4NjQxLDk0MjgyMTM0LDk0MjAzMDE5LDQ3MDg0MzA0LDk0Mjg2ODY5QgJFRw%3D%3D&skid=07711e11-acc5-4ef3-8092-6fb868a2bddf&g_st=ipc",
+  "lat": 30.096385,
+  "lng": 31.382783
+}, {
+  "zone": "Zone 3",
+  "nb": "Helioplis",
+  "name": "Beruit HO",
+  "worker": "Safwat",
+  "phone": "01001902672",
+  "comm": 200,
+  "fam": "No",
+  "map": "https://www.google.com/maps/place//data=!4m2!3m1!1s0x1458158a29656fa3:0x2b65e5950198acb3?utm_source=mstt_1",
+  "lat": 30.095114,
+  "lng": 31.325945
+}, {
+  "zone": "Zone 3",
+  "nb": "Masr El Gdeda",
+  "name": "Almaza HO",
+  "worker": "Ahmed Hasan",
+  "phone": "01279869324",
+  "comm": 200,
+  "fam": "No",
+  "map": "https://www.google.com/maps/place/Health+Bureau+-+Almaza/@30.0826059,31.3501652,17z/data=!3m1!4b1!4m5!3m4!1s0x14583e00f18b31e9:0x88f8d60ffead3740!8m2!3d30.0826059!4d31.3523539?shorturl=1",
+  "lat": 30.082606,
+  "lng": 31.352354
+}, {
+  "zone": "Zone 3",
+  "nb": "El Nozha El Gededa",
+  "name": "El Nozha El Gededa",
+  "worker": "Karmy",
+  "phone": "01207422577",
+  "comm": 200,
+  "fam": "No",
+  "map": "https://www.google.com/maps/place/Health+Bureau+-+El+Nozha+El+Gadida,+%D8%B4+Joseph+Tito+St,+%D8%A7%D9%84%D9%86%D8%B2%D9%87%D8%A9+%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9%D8%8C+El+Nozha,+Cairo+Governorate+4473171%E2%80%AD/data=!4m2!3m1!1s0x14581661e346f567:0xa078ab015f7a7717?utm_source=mstt_1&entry=gps&g_ep=CAESCTExLjUxLjcwNBgAIP___________wEqAA%3D%3D",
+  "lat": 30.121757,
+  "lng": 31.372062
+}, {
+  "zone": "Zone 3",
+  "nb": "El Zayton",
+  "name": "El Zayton 1",
+  "worker": "Mrs Wesam Fouad",
+  "phone": "01143184040",
+  "comm": 100,
+  "fam": "No",
+  "map": "https://www.google.com/maps/place/%D9%85%D9%83%D8%AA%D8%A8+%D8%B5%D8%AD%D8%A9+%D8%A7%D9%84%D8%B2%D9%8A%D8%AA%D9%88%D9%86+1%D8%8C+39+Nasouh,+El-Zaytoun+Sharkeya,+Zeitoun,+Cairo+Governorate+4521151%E2%80%AD/data=!4m2!3m1!1s0x145815831616c6bd:0x59e3a5f681cebf03?utm_source=mstt_1&entry=gps&coh=192189&g_ep=CAESCjExLjEyNi4xMDMYACDXggMqSCw5NDIxMjQ5Niw5NDIwNzUwNiw5NDIwODUwNiw5NDIxNzUyMyw5NDIxODY1Myw0NzA4NzExOCw0NzA4NDM5Myw5NDIxMzIwMEICRUc%3D",
+  "lat": 30.105295,
+  "lng": 31.312247
+}, {
+  "zone": "Zone 3",
+  "nb": "The 5th settlement",
+  "name": "5th settlement HO",
+  "worker": "Dr. Toka",
+  "phone": "01014467200",
+  "comm": 250,
+  "fam": "No",
+  "map": "https://www.google.com/maps/place/%D9%85%D9%83%D8%AA%D8%A8+%D8%B5%D8%AD%D8%A9+%D8%A7%D9%84%D8%AA%D8%AC%D9%85%D8%B9+%D8%A7%D9%84%D8%AE%D8%A7%D9%85%D8%B3%D8%8C+200+%D8%A8%D9%84%D9%88%D9%83+36%D8%8C+%D9%82%D8%B3%D9%85+%D8%A3%D9%88%D9%84+%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9+%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9%D8%8C+%D9%85%D8%AD%D8%A7%D9%81%D8%B8%D8%A9+%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9%E2%80%AC+4722626%E2%80%AD/data=!4m2!3m1!1s0x14583d57e42ba729:0xf864b308966edc56?utm_source=mstt_1&entry=gps&lucs=47062702&g_ep=CAESCTExLjY5LjQwMRgAIIgnKgg0NzA2MjcwMkICRUc%3D",
+  "lat": 30.054887,
+  "lng": 31.449199
+}, {
+  "zone": "Zone 3",
+  "nb": "3rd settlement",
+  "name": "3rd settlement HO",
+  "worker": "A. AbdelRahman",
+  "phone": "01094294347",
+  "comm": null,
+  "fam": "",
+  "map": "https://www.google.com/maps/place/%D9%85%D8%B1%D9%83%D8%B2+%D8%A7%D9%84%D8%AA%D8%AC%D9%85%D8%B9+%D8%A7%D9%84%D8%AB%D8%A7%D9%84%D8%AB+%D8%A7%D9%84%D8%B7%D8%A8%D9%8A%D8%8C+88+%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D9%82%D8%A8%D9%84%D8%8C+%D9%85%D8%AF%D9%8A%D9%86%D8%A9+%D9%86%D8%B5%D8%B1%D8%8C+%D9%85%D8%AD%D8%A7%D9%81%D8%B8%D8%A9+%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9%E2%80%AC+4713413%E2%80%AD/data=!4m2!3m1!1s0x14583b5ff783d8f5:0xb493c9108a17ac62?utm_source=mstt_1&entry=gps&g_ep=CAESCTExLjc5LjMwMRgAINeCAyoAQgJFRw%3D%3D",
+  "lat": 30.054887,
+  "lng": 31.449199
+}, {
+  "zone": "Zone 3",
+  "nb": "1st settlement",
+  "name": "1st settlement HO",
+  "worker": "Dr Mohamed Nasr",
+  "phone": "01021236361",
+  "comm": null,
+  "fam": "",
+  "map": "https://www.google.com/maps/place/3C3X%2BXM4+Health+Bureau+-+First+Settlement,+New+Cairo+1,+Cairo+Governorate+4734022/data=!4m2!3m1!1s0x145822ac77e7910d:0x2ef4e1b4c00c5a1a?utm_source=mstt_1&entry=gps&coh=192189&g_ep=CAESCjExLjEyNi4xMDMYACDXggMqSCw5NDIxMjQ5Niw5NDIwNzUwNiw5NDIwODUwNiw5NDIxNzUyMyw5NDIxODY1Myw0NzA4NzExOCw0NzA4NDM5Myw5NDIxMzIwMEICRUc%3D",
+  "lat": 30.054887,
+  "lng": 31.449199
+}, {
+  "zone": "Zone 3",
+  "nb": "Mokkatam",
+  "name": "Mokkatam HO",
+  "worker": "Saber",
+  "phone": "01090679745",
+  "comm": 100,
+  "fam": "",
+  "map": "https://www.google.com/maps/place/287J%2BJHH+Mokattam+Health+Office+Vaccination,+Al+Abageyah,+El+Khalifa,+Cairo+Governorate+4414620/data=!4m2!3m1!1s0x14583eb61ce0cde5:0x251c6b26f8f23839?utm_source=mstt_1&entry=gps&g_ep=CAESCTExLjc5LjMwMRgAINeCAyoAQgJFRw%3D%3D",
+  "lat": 30.014296,
+  "lng": 31.331533
+}, {
+  "zone": "Zone 3",
+  "nb": "Obour",
+  "name": "Al Hay El Tarfehy",
+  "worker": "Dr Abeer",
+  "phone": "01016288491",
+  "comm": null,
+  "fam": "",
+  "map": "https://www.google.com/maps/place/%D9%85%D9%83%D8%AA%D8%A8+%D8%B5%D8%AD%D8%A9+%D8%A7%D9%84%D8%AD%D9%8A+%D8%A7%D9%84%D8%AA%D8%B1%D9%81%D9%8A%D9%87%D9%8A%D8%8C+%D9%85%D9%83%D8%AA%D8%A8+%D8%B5%D8%AD%D8%A9,+Al+Obour,+Al-Qalyubia+Governorate+6360230%E2%80%AD/data=!4m2!3m1!1s0x145805889b1325ad:0x37cd9ad4cf1d693d?utm_source=mstt_1&entry=gps&coh=192189&g_ep=CAESCjExLjEyNi4xMDMYACDXggMqSCw5NDIxMjQ5Niw5NDIwNzUwNiw5NDIwODUwNiw5NDIxNzUyMyw5NDIxODY1Myw0NzA4NzExOCw0NzA4NDM5Myw5NDIxMzIwMEICRUc%3D",
+  "lat": 30.251751,
+  "lng": 31.473116
+}, {
+  "zone": "Zone 3",
+  "nb": "Obour",
+  "name": "Al Hay El Tany",
+  "worker": "Dr Toka",
+  "phone": "01013751997",
+  "comm": null,
+  "fam": "",
+  "map": "https://www.google.com/maps/place/7F2F%2BP65+%D9%85%D8%B1%D9%83%D8%B2+%D8%B7%D8%A8%D9%8A+%D8%A7%D9%84%D8%AD%D9%8A+%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A+%D8%A8%D8%A7%D9%84%D8%B9%D8%A8%D9%88%D8%B1,+Unnamed+Road,+Al+Obour,+%D9%85%D8%AD%D8%A7%D9%81%D8%B8%D8%A9+%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9%E2%80%AC%E2%80%AD/data=!4m2!3m1!1s0x1458052cd13006f1:0xf82ca667038bbd95?utm_source=mstt_1&entry=gps&coh=192189&g_ep=CAESCjExLjEyNi4xMDMYACCs3wEqSCw5NDIxMjQ5Niw5NDIwNzUwNiw5NDIwODUwNiw5NDIxNzUyMyw5NDIxODY1Myw0NzA4NzExOCw0NzA4NDM5Myw5NDIxMzIwMEICRUc%3D",
+  "lat": 30.251751,
+  "lng": 31.473116
+}, {
+  "zone": "Zone 3",
+  "nb": "El Darb El Ahmar",
+  "name": "El Darb El Ahmar HO",
+  "worker": "Mohamed Hassan",
+  "phone": "01151600031",
+  "comm": 100,
+  "fam": "No",
+  "map": "https://www.google.com/maps/place/%D9%85%D9%83%D8%AA%D8%A8+%D8%B5%D8%AD%D8%A9+-+%D8%A7%D9%84%D8%AF%D8%B1%D8%A8+%D8%A7%D9%84%D8%A7%D8%AD%D9%85%D8%B1%E2%80%AD/@30.0398744,31.2516711,17z/data=!4m5!3m4!1s0x145840a576949d3f:0x91177f995b6cd77e!8m2!3d30.0398744!4d31.2538598?shorturl=1",
+  "lat": 30.039874,
+  "lng": 31.25386
+}, {
+  "zone": "Zone 3",
+  "nb": "Shobra",
+  "name": "Shobra HO",
+  "worker": "Ghada",
+  "phone": "01018371631",
+  "comm": 100,
+  "fam": "No",
+  "map": "https://www.google.com/maps/place/%D9%85%D8%B1%D9%83%D8%B2+%D8%B5%D8%AD%D8%A9+%D8%A7%D9%84%D8%A3%D8%B3%D8%B1%D8%A9+%D8%A8%D8%B4%D8%A8%D8%B1%D8%A7+%D8%A7%D9%84%D8%A8%D9%84%D8%AF%D8%8C+26+%D8%A7%D9%84%D8%A3%D9%85%D9%8A%D8%B1%D8%A9+%D9%81%D9%88%D8%B2%D9%8A%D8%A9%D8%8C+%D8%B4%D8%A8%D8%B1%D8%A7+%D8%A7%D9%84%D8%AE%D9%8A%D9%85%D8%A9%D8%8C+%D9%82%D8%B3%D9%85+%D8%A3%D9%88%D9%84+%D8%B4%D8%A8%D8%B1%D8%A7+%D8%A7%D9%84%D8%AE%D9%8A%D9%85%D8%A9%D8%8C+%D8%A7%D9%84%D9%82%D9%84%D9%8A%D9%88%D8%A8%D9%8A%D8%A9%D8%8C%E2%80%AD/data=!4m2!3m1!1s0x14584191db722621:0x8895cb93ed764da9?utm_source=mstt_1&entry=gps&g_ep=CAESCTExLjc5LjMwMRgAIIgnKgBCAkVH",
+  "lat": 30.067488,
+  "lng": 31.251966
+}, {
+  "zone": "Zone 3",
+  "nb": "El Zawya El Hamra",
+  "name": "El Zawya El Hamra HO 2",
+  "worker": "Mohamed Saad",
+  "phone": "01009246611",
+  "comm": 100,
+  "fam": "No",
+  "map": "https://www.google.com/maps/place/Health+Bureau+-+El+Zawya+El+Qadima/@30.0926234,31.2686819,17z/data=!3m1!4b1!4m6!3m5!1s0x14583ff198cc1ec9:0xeb5216b735154083!8m2!3d30.0926188!4d31.2712568!16s%2Fg%2F1tvtw4z_?coh=164777&entry=tt&shorturl=1",
+  "lat": 30.092619,
+  "lng": 31.271257
+}, {
+  "zone": "Zone 3",
+  "nb": "Amirya",
+  "name": "Amirya HO",
+  "worker": "Hamdy",
+  "phone": "01210148884",
+  "comm": 150,
+  "fam": "No",
+  "map": "https://www.google.com/maps/place/%D8%B4%D8%A7%D8%B1%D8%B9+%D8%A7%D9%84%D9%82%D8%B3%D9%85,+Al+Amereyah+Sharq,+Amreya+1,+Alexandria+Governorate%E2%80%AD/data=!4m6!3m5!1s0x14f5ed3bdb621059:0x71b36283c18b15e!7e2!8m2!3d31.0121996!4d29.804564799999998?utm_source=mstt_1&entry=gps&g_ep=CAESCTExLjc3LjMwMBgAIIgnKgBCAkVH",
+  "lat": 31.0122,
+  "lng": 29.804565
+}, {
+  "zone": "Zone 3",
+  "nb": "El Nozha",
+  "name": "El Nozha HO (Al Mahkmaa) HO",
+  "worker": "Amr",
+  "phone": "01159797039",
+  "comm": 200,
+  "fam": "",
+  "map": "https://www.google.com/maps/place/%D9%85%D9%83%D8%AA%D8%A8+%D8%B5%D8%AD%D8%A9+%D8%A7%D9%84%D9%86%D8%B2%D9%87%D8%A9%D8%8C+32+%D8%B4%D8%A7%D8%B1%D8%B9+%D8%A7%D9%84%D8%AD%D8%AC%D8%A7%D8%B2%D8%8C+%D8%A7%D9%84%D9%86%D8%B2%D9%87%D8%A9%D8%8C+%D9%82%D8%B3%D9%85+%D8%A7%D9%84%D9%86%D8%B2%D9%87%D8%A9%D8%8C+%D9%85%D8%AD%D8%A7%D9%81%D8%B8%D8%A9+%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9%E2%80%AC+4470012%E2%80%AD/data=!4m2!3m1!1s0x14581592e3de6e57:0x222192f07e6169e8?utm_source=mstt_1&entry=gps&g_ep=CAESCTExLjc2LjMwMBgAIIgnKgBCAkVH",
+  "lat": 30.121757,
+  "lng": 31.372062
+}, {
+  "zone": "Zone 3",
+  "nb": "El kobba",
+  "name": "1st Koba HO",
+  "worker": "Dr Hany",
+  "phone": "01001504912",
+  "comm": 200,
+  "fam": "",
+  "map": "https://www.google.com/maps/place/%D9%85%D9%83%D8%AA%D8%A8+%D8%B5%D8%AD%D8%A9+%D8%A7%D9%84%D9%82%D8%A8%D8%A9+%D8%A3%D9%88%D9%84+%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF,+16+Ahmed+Bassiouny,+Hadaeq+Al+Qubbah,+Hada'iq+El+Qobbah,+Cairo+Governorate+4381187%E2%80%AD/data=!4m2!3m1!1s0x14583ff521ea43e3:0xdc2420327d488361?utm_source=mstt_1&entry=gps&coh=192189&g_ep=CAESCjExLjE0Ny4xMDQYACCenQoqdSw5NDI0MjUyNiw5NDIyMzI5OSw5NDIxNjQxMyw5NDIxMjQ5Niw5NDIwNzM5NCw5NDIwNzUwNiw5NDIwODUwNiw5NDIxNzUyMyw5NDIxODY1Myw5NDIyOTgzOSw0NzA4NzExOCw0NzA4NDM5Myw5NDIxMzIwMEICRUc%3D",
+  "lat": 30.083906,
+  "lng": 31.284803
+}, {
+  "zone": "Zone 3",
+  "nb": "El kobba",
+  "name": "2nd Koba HO",
+  "worker": "Ayman",
+  "phone": "01110288660",
+  "comm": null,
+  "fam": "No",
+  "map": "https://www.google.com/maps/place/%D9%85%D9%83%D8%AA%D8%A8+%D8%B5%D8%AD%D8%A9+%D8%A7%D9%84%D9%82%D8%A8%D8%A9+%D8%AB%D8%A7%D9%86%D8%8C+3%D8%A3+%D8%A7%D9%84%D8%A7%D9%88%D9%82%D8%A7%D9%81%D8%8C+%D8%A7%D9%84%D9%88%D8%A7%D9%8A%D9%84%D9%8A+%D8%A7%D9%84%D9%83%D8%A8%D9%8A%D8%B1+%D8%B4%D8%B1%D9%82%D8%8C+%D8%AD%D8%AF%D8%A7%D8%A6%D9%82+%D8%A7%D9%84%D9%82%D8%A8%D8%A9%D8%8C%D8%8C+%D9%85%D8%AD%D8%A7%D9%81%D8%B8%D8%A9+%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9%E2%80%AC%E2%80%AD/data=!4m2!3m1!1s0x14583fe7a8e67ea5:0x1093ea44ef371f8a?utm_source=mstt_1&entry=gps&g_ep=CAESCTExLjc2LjMwMBgAIIgnKgBCAkVH",
+  "lat": 30.083906,
+  "lng": 31.284803
+}, {
+  "zone": "Zone 3",
+  "nb": "El kobba",
+  "name": "El Khaleeg El Masry",
+  "worker": "",
+  "phone": "",
+  "comm": null,
+  "fam": "",
+  "map": "https://www.google.com/maps/place/%D9%85%D8%B1%D9%83%D8%B2+%D8%B5%D8%AD%D8%A9+%D8%A7%D9%84%D8%A7%D8%B3%D8%B1%D8%A9+%D8%A8%D8%A7%D9%84%D8%AE%D9%84%D9%8A%D8%AC+%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%89%D8%8C+%D9%85%D9%83%D8%AA%D8%A8+%D8%B5%D8%AD%D8%A9,+El-Khalig+El-Masry,+AZ+Zaytoun+Al+Qebleyah,+Amreya,+Cairo+Governorate+4510010%E2%80%AD/data=!4m2!3m1!1s0x145815c207daa46d:0x7a219dda07126a01?utm_source=mstt_1&entry=gps&coh=192189&g_ep=CAESCjExLjE0Ny4xMDQYACCenQoqdSw5NDI0MjUyNiw5NDIyMzI5OSw5NDIxNjQxMyw5NDIxMjQ5Niw5NDIwNzM5NCw5NDIwNzUwNiw5NDIwODUwNiw5NDIxNzUyMyw5NDIxODY1Myw5NDIyOTgzOSw0NzA4NzExOCw0NzA4NDM5Myw5NDIxMzIwMEICRUc%3D",
+  "lat": 30.083906,
+  "lng": 31.284803
+}, {
+  "zone": "Zone 3",
+  "nb": "El Demerdash",
+  "name": "El Demerdash",
+  "worker": "Mostafa",
+  "phone": "",
+  "comm": null,
+  "fam": "",
+  "map": "https://www.google.com/maps/place/Health+Bureau+-+El+Demerdash/@30.0736177,31.2733723,17z/data=!3m1!4b1!4m6!3m5!1s0x14583f9a99203139:0xb6684ba962908c40!8m2!3d30.0736177!4d31.2759472!16s%2Fg%2F1tlw6c7s?entry=tts&g_ep=EgoyMDI1MDExNS4wIPu8ASoASAFQAw%3D%3D",
+  "lat": 30.073618,
+  "lng": 31.275947
+}, {
+  "zone": "Zone 3",
+  "nb": "El waily",
+  "name": "El waily el kebeer HO",
+  "worker": "Dr.Barakat",
+  "phone": "01002746471",
+  "comm": 100,
+  "fam": "No",
+  "map": "https://www.google.com/maps/place/%D9%85%D9%83%D8%AA%D8%A8+%D8%B5%D8%AD%D8%A9+%D8%A7%D9%84%D9%88%D8%A7%D9%8A%D9%84%D9%89+%D8%A7%D9%84%D9%83%D8%A8%D9%8A%D8%B1,+37VP%2B7XG%D8%8C,+%D8%A3%D8%AD%D9%85%D8%AF+%D8%A5%D8%AF%D8%B1%D9%8A%D8%B3%D8%8C,+%D8%A7%D9%84%D9%88%D8%A7%D9%8A%D9%84%D9%8A+%D8%A7%D9%84%D9%83%D8%A8%D9%8A%D8%B1+%D8%B4%D8%B1%D9%82%D8%8C+%D9%82%D8%B3%D9%85+%D8%AD%D8%AF%D8%A7%D8%A6%D9%82+%D8%A7%D9%84%D9%82%D8%A8%D8%A9%D8%8C+%D9%85%D8%AD%D8%A7%D9%81%D8%B8%D8%A9+%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9%E2%80%AC%E2%80%AD/data=!4m2!3m1!1s0x14583fcb034a645b:0xdb483e0509fab9a0?utm_source=mstt_1&entry=gps&g_ep=CAESCTExLjc2LjMwMBgAIIgnKgBCAkVH",
+  "lat": 30.062933,
+  "lng": 31.246442
+}, {
+  "zone": "Zone 3",
+  "nb": "Abasya",
+  "name": "Abasya HO",
+  "worker": "Barakat",
+  "phone": "01002746471",
+  "comm": 100,
+  "fam": "",
+  "map": "https://www.google.com/maps/place/%D9%85%D9%83%D8%AA%D8%A8+%D8%B5%D8%AD%D8%A9+-+%D8%A7%D9%84%D8%B9%D8%A8%D8%A7%D8%B3%D9%8A%D8%A9%D8%8C+2+%D8%B4+%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D8%B4%D9%81%D9%89+%D8%A7%D9%84%D8%A7%D9%8A%D8%B7%D8%A7%D9%84%D9%89%D8%8C+%D8%B9%D8%A8%D8%A7%D8%B3%D9%8A%D8%A9%D8%8C+%D8%A7%D9%84%D9%88%D8%A7%D9%8A%D9%84%D9%89%D8%8C+%D9%85%D8%AD%D8%A7%D9%81%D8%B8%D8%A9+%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9%E2%80%AC+4391041%E2%80%AD/data=!4m2!3m1!1s0x14583f9ebe67c3c7:0x57a70a48ab3a883a?utm_source=mstt_1&entry=gps&g_ep=CAESCTExLjc5LjMwMRgAIIgnKgBCAkVH",
+  "lat": 30.066995,
+  "lng": 31.280831
+}, {
+  "zone": "Zone 3",
+  "nb": "Fagala",
+  "name": "Fagala HO",
+  "worker": "Ahmed Elmahdy",
+  "phone": "01110333508",
+  "comm": null,
+  "fam": "",
+  "map": "https://www.google.com/maps/place/%D8%A7%D9%84%D9%88%D8%AD%D8%AF%D8%A9+%D8%A7%D9%84%D8%B5%D8%AD%D9%8A%D8%A9+%D8%A8%D8%A7%D9%84%D9%81%D8%AC%D8%A7%D9%84%D8%A9+-+%D8%A7%D9%84%D8%A7%D8%B2%D8%A8%D9%83%D9%8A%D8%A9,+3+El-Soultan+Shaaban,+Al+Fagalah,+Al+Azbakeya,+Cairo+Governorate+4320301%E2%80%AD/data=!4m2!3m1!1s0x145841ddc0a0094f:0x9494e048c4d63722?utm_source=mstt_1&entry=gps&coh=192189&g_ep=CAESCjExLjEyNi4xMDMYACDXggMqUSw5NDI0MjUyNiw5NDIxMjQ5Niw5NDIwNzUwNiw5NDIwODUwNiw5NDIxNzUyMyw5NDIxODY1Myw0NzA4NzExOCw0NzA4NDM5Myw5NDIxMzIwMEICRUc%3D",
+  "lat": 30.060944,
+  "lng": 31.248476
+}, {
+  "zone": "Zone 3",
+  "nb": "Madinaty",
+  "name": "Madinaty HO",
+  "worker": "",
+  "phone": "",
+  "comm": null,
+  "fam": "No",
+  "map": "https://www.google.com/maps/place/3MFG%2BJ2M+%D9%85%D9%83%D8%AA%D8%A8+%D8%B5%D8%AD%D8%A9+%D9%85%D8%AF%D9%8A%D9%86%D8%AA%D9%8A,+Second+New+Cairo,+Cairo+Governorate+4771801%E2%80%AD/data=!4m2!3m1!1s0x1457f562481cc5c3:0x6e4c8d9c2e646a99?utm_source=mstt_1&entry=gps&lucs=,47075915,47084393&g_ep=CAESCjExLjEwOS4xMDEYACDXggMqEiw0NzA3NTkxNSw0NzA4NDM5M0ICRUc%3D",
+  "lat": 30.073988,
+  "lng": 31.674846
+}, {
+  "zone": "Zone 3",
+  "nb": "Al shorouk",
+  "name": "Al Shorouk 100m HO",
+  "worker": "Ossama",
+  "phone": "01284881549",
+  "comm": 200,
+  "fam": "No",
+  "map": "https://maps.google.com/?q=5M72+JQF+ElShorouk+Health+Office+100+m,+El+Shorouk,+Cairo+Governorate+4932444&ftid=0x1457f78cd6102c77:0xa4906cdc6d74706b&hl=en-EG&gl=eg&entry=gps&lucs=,47071704&g_ep=CAISBjYuNzkuMxgAINeCAyoJLDQ3MDcxNzA0QgJFRw%3D%3D&g_st=ic",
+  "lat": 30.16405,
+  "lng": 31.651921
+}, {
+  "zone": "Zone 3",
+  "nb": "Badr",
+  "name": "مركز طبي الحي الاول مدينة بدر",
+  "worker": "",
+  "phone": "",
+  "comm": null,
+  "fam": "No",
+  "map": "https://www.google.com/maps/place/4PQF%2B3CV+%D9%85%D9%83%D8%AA%D8%A8+%D8%B5%D8%AD%D8%A9+%D8%A7%D9%84%D8%AD%D9%8A+%D8%A7%D9%84%D8%A3%D9%88%D9%84%D8%8C+%D8%A8%D8%AF%D8%B1%D8%8C+%D9%85%D8%AD%D8%A7%D9%81%D8%B8%D8%A9+%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9%E2%80%AC+4951330%E2%80%AD/data=!4m2!3m1!1s0x1457f0b38c3ba6b3:0xf6911e591569fa01?utm_source=mstt_1&entry=gps&g_ep=CAESCTExLjc5LjMwMRgAINeCAyoAQgJFRw%3D%3D",
+  "lat": 30.130457,
+  "lng": 31.718982
+}, {
+  "zone": "Zone 3",
+  "nb": "Airport",
+  "name": "Carga at the Airport",
+  "worker": "Tal3at",
+  "phone": "01008437595",
+  "comm": null,
+  "fam": "",
+  "map": "https://www.google.com/maps/place/%D8%A7%D9%84%D9%86%D8%B2%D9%87%D8%A9%D8%8C+%D8%B4%D9%8A%D8%B1%D8%A7%D8%AA%D9%88%D9%86+%D8%A7%D9%84%D9%85%D8%B7%D8%A7%D8%B1%D8%8C+%D9%82%D8%B3%D9%85+%D8%A7%D9%84%D9%86%D8%B2%D9%87%D8%A9%D8%8C+%D9%85%D8%AD%D8%A7%D9%81%D8%B8%D8%A9+%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9%E2%80%AC+4475001%E2%80%AD/data=!4m6!3m5!1s0x14581706c7483357:0x5253f7b9ccda8adb!7e2!8m2!3d30.1169914!4d31.4072325?utm_source=mstt_1&entry=gps&g_ep=CAESCTExLjc5LjMwMRgAINeCAyoAQgJFRw%3D%3D",
+  "lat": 30.116991,
+  "lng": 31.407232
+}, {
+  "zone": "Zone 3",
+  "nb": "Mataria",
+  "name": "Mataria 2 Health Office",
+  "worker": "",
+  "phone": "",
+  "comm": null,
+  "fam": "",
+  "map": "https://maps.app.goo.gl/L6jtTm1VcyuwHwdg9?g_st=ic",
+  "lat": 30.124957,
+  "lng": 31.323254
+}, {
+  "zone": "Zone 4",
+  "nb": "Smouha",
+  "name": "Smouha health office",
+  "worker": "",
+  "phone": "",
+  "comm": null,
+  "fam": "No",
+  "map": "https://www.google.com/maps/place/Smouha's+Health+Bureau,+%D8%B4+Zaki+Ragab,+%D8%B3%D9%85%D9%88%D8%AD%D8%A9%D8%8C+Sidi+Gaber,+Alexandria+Governorate+5432012%E2%80%AD/data=!4m2!3m1!1s0x14f5c484a4eab957:0xe17e3ef32f5825e7?utm_source=mstt_1&entry=gps&g_ep=CAESCTExLjc3LjMwMBgAIIgnKgBCAkVH",
+  "lat": 31.20714,
+  "lng": 29.938302
+}, {
+  "zone": "Zone 4",
+  "nb": "Babes",
+  "name": "Babes 2 HO",
+  "worker": "Ragab",
+  "phone": "0122089819",
+  "comm": null,
+  "fam": "No",
+  "map": "https://maps.google.com/?q=31.1865880,30.0066680&hl=en-EG&gl=eg&entry=gps&lucs=47067413&g_ep=CAISBjYuNjQuMxgAINeCAyoINDcwNjc0MTNCAkVH&g_st=ic",
+  "lat": 31.232767,
+  "lng": 29.972111
+}, {
+  "zone": "Zone 4",
+  "nb": "Sidi Gaber",
+  "name": "Sidi Gaber HO",
+  "worker": "Basuny",
+  "phone": "01068600339",
+  "comm": 100,
+  "fam": "No",
+  "map": "https://maps.google.com/maps?q=31.2000220,29.9251440&hl=en-EG&gl=eg&entry=gps&lucs=,47071704&g_st=ic",
+  "lat": 31.212665,
+  "lng": 29.936197
+}, {
+  "zone": "Zone 4",
+  "nb": "Moharram Bey",
+  "name": "Moharram Bey HO",
+  "worker": "",
+  "phone": "",
+  "comm": 0,
+  "fam": "",
+  "map": "https://www.google.com/maps/place/Health+Bureau+-+Moharram+Bey/@31.1976567,29.9164161,17z/data=!3m1!4b1!4m6!3m5!1s0x14f5c385585182d7:0x3bb374ad1b999b55!8m2!3d31.1976567!4d29.9164161!16s%2Fg%2F1tf920zw?entry=tts&shorturl=1",
+  "lat": 31.197657,
+  "lng": 29.916416
+}, {
+  "zone": "Zone 2",
+  "nb": "Warraq",
+  "name": "Warraq El Arab HO",
+  "worker": "Unknown",
+  "phone": "",
+  "comm": null,
+  "fam": "Unknown",
+  "map": "https://www.google.com/maps/place/%D9%85%D9%83%D8%AA%D8%A8+%D8%B5%D8%AD%D8%A9+%D9%88%D8%B1%D8%A7%D9%82+%D8%A7%D9%84%D8%B9%D8%B1%D8%A8/data=!4m2!3m1!1s0x145841ff2bd10807:0x527578f22b06c037",
+  "lat": 30.1039558,
+  "lng": 31.2124826
+}, {
+  "zone": "Zone 2",
+  "nb": "Imbaba",
+  "name": "Imbaba 2 HO",
+  "worker": "Unknown",
+  "phone": "",
+  "comm": null,
+  "fam": "Unknown",
+  "map": "https://www.google.com/maps/place/Health+Bureau+-+Imbaba+2/data=!4m2!3m1!1s0x145841ac346b9981:0xa1c73c4b03d2e9fc",
+  "lat": 30.0889622,
+  "lng": 31.2102759
+}, {
+  "zone": "Zone 2",
+  "nb": "Madinet El Ommal",
+  "name": "Madinet El Ommal - El Tahrir HO",
+  "worker": "Unknown",
+  "phone": "",
+  "comm": null,
+  "fam": "Unknown",
+  "map": "https://www.google.com/maps/place/%D9%85%D9%83%D8%AA%D8%A8+%D8%B5%D8%AD%D8%A9+-%D9%85%D8%AF%D9%8A%D9%86%D8%A9+%D8%A7%D9%84%D8%B9%D9%85%D8%A7%D9%84-%D8%A7%D9%84%D8%AA%D8%AD%D8%B1%D9%8A%D8%B1/data=!4m2!3m1!1s0x145840554298b99d:0xac563685e13a2491",
+  "lat": 30.0799457,
+  "lng": 31.2187121
+}, {
+  "zone": "Zone 4",
+  "nb": "Ibrahimeya",
+  "name": "Health Bureau - El Ibrahimeya",
+  "worker": "Wael",
+  "phone": "01228169207",
+  "comm": 100,
+  "fam": "No",
+  "map": "https://maps.app.goo.gl/v4oWzeFrPC3vfc4R9?g_st=ic",
+  "lat": 31.208097,
+  "lng": 29.929354,
+  "note": "Covers almost the whole Shatby area"
+}, {
+  "zone": "Zone 2",
+  "nb": "Rod El Farag",
+  "name": "El Hadary HO",
+  "worker": "",
+  "phone": "",
+  "comm": null,
+  "fam": "No",
+  "map": "https://maps.app.goo.gl/Jp6rCZfXBWDhfwjS7?g_st=ic",
+  "lat": 30.072524,
+  "lng": 31.235293,
+  "note": "Hospital covered: Al Raei Al Saleh Hospital (Rod El Farag). Area: Rod El Farag."
+}];
+const HOSPITALS = [{
+  "n": "Cleopatra Hospital",
+  "lat": 30.0930721,
+  "lng": 31.3298159,
+  "o": ["Almaza HO"]
+}, {
+  "n": "Dar Al Fouad Hospital",
+  "lat": 30.065786,
+  "lng": 31.3196279,
+  "o": ["Nasr city HO 2"]
+}];
+const AREAS = [{
+  "n": "Zamalek",
+  "polys": [[[30.07319, 31.22206], [30.07319, 31.22271], [30.06889, 31.22288], [30.06889, 31.2226], [30.06883, 31.22259], [30.06882, 31.22289], [30.06837, 31.22295], [30.06779, 31.22295], [30.06776, 31.22274], [30.0675, 31.22282], [30.0675, 31.22317], [30.06735, 31.22324], [30.06528, 31.22375], [30.06436, 31.22388], [30.06312, 31.22429], [30.06245, 31.22479], [30.0621, 31.22495], [30.06142, 31.22497], [30.06121, 31.22488], [30.0612, 31.22478], [30.06103, 31.22479], [30.06063, 31.22507], [30.05991, 31.22524], [30.05935, 31.2256], [30.05869, 31.22585], [30.05666, 31.22595], [30.05612, 31.22612], [30.05586, 31.22635], [30.0553, 31.22635], [30.05528, 31.22619], [30.05527, 31.22655], [30.05478, 31.22655], [30.05379, 31.22698], [30.05055, 31.22768], [30.04998, 31.22768], [30.04996, 31.22753], [30.04995, 31.22778], [30.04989, 31.22781], [30.04929, 31.22793], [30.04928, 31.228], [30.0478, 31.22822], [30.04754, 31.22839], [30.04697, 31.22839], [30.04695, 31.22801], [30.04694, 31.22848], [30.04637, 31.22848], [30.04598, 31.22829], [30.04538, 31.22826], [30.04497, 31.22841], [30.04437, 31.22841], [30.04398, 31.22813], [30.04398, 31.22749], [30.04447, 31.22748], [30.04447, 31.22739], [30.04389, 31.22736], [30.04385, 31.22789], [30.0433, 31.22789], [30.04251, 31.22754], [30.04172, 31.22699], [30.04099, 31.22672], [30.04059, 31.22672], [30.04045, 31.22659], [30.03964, 31.22631], [30.03926, 31.22573], [30.03838, 31.22468], [30.03831, 31.22447], [30.03832, 31.22368], [30.03843, 31.22352], [30.03843, 31.22321], [30.03852, 31.22302], [30.03954, 31.22298], [30.03954, 31.22276], [30.03893, 31.22276], [30.03893, 31.22211], [30.03925, 31.22187], [30.04031, 31.22163], [30.04032, 31.22155], [30.04064, 31.22153], [30.04129, 31.22119], [30.04202, 31.22095], [30.0425, 31.22093], [30.0445, 31.22035], [30.04616, 31.21974], [30.04674, 31.21974], [30.04679, 31.22046], [30.04711, 31.22049], [30.04712, 31.22099], [30.04732, 31.22105], [30.04736, 31.22087], [30.04723, 31.22083], [30.04721, 31.22022], [30.047, 31.22015], [30.047, 31.2195], [30.04827, 31.21918], [30.04832, 31.21908], [30.04874, 31.21908], [30.05556, 31.21762], [30.05689, 31.21716], [30.05953, 31.21663], [30.06219, 31.21593], [30.06275, 31.21593], [30.06278, 31.21642], [30.06279, 31.21579], [30.06472, 31.21537], [30.06589, 31.21537], [30.0666, 31.21554], [30.06715, 31.21585], [30.0674, 31.21589], [30.06857, 31.21678], [30.07089, 31.21911], [30.07173, 31.22017], [30.07281, 31.22134]]],
+  "o": ["Qasr El Neel HO"]
+}];
+const HOSPITAL_RADIUS_KM = 0.07;
+const RESOLVER = 'https://script.google.com/macros/s/AKfycbywGfAyEc2Qjh21i0z67ckzOsSlhtMZMCcRYPhN-qCDQw1nWa7Ilx4aPtdlK2yqwfOl/exec';
+let dark = false;
+try {
+  dark = localStorage.getItem('hoDark') === '1';
+} catch (e) {}
+let lastView = null;
+let selectedName = null;
+const geoBtn = document.getElementById('geoBtn');
+const geoLabel = document.getElementById('geoLabel');
+const goBtn = document.getElementById('goBtn');
+const linkInput = document.getElementById('linkInput');
+const errorBox = document.getElementById('errorBox');
+const errorTitle = document.getElementById('errorTitle');
+const errorMsg = document.getElementById('errorMsg');
+const resultBox = document.getElementById('resultBox');
+const searchInput = document.getElementById('searchInput');
+const officeList = document.getElementById('officeList');
+const clearSearch = document.getElementById('clearSearch');
+const countLabel = document.getElementById('countLabel');
+const themeBtn = document.getElementById('themeBtn');
+const themeIcon = document.getElementById('themeIcon');
+const themeLabel = document.getElementById('themeLabel');
+function applyTheme() {
+  document.body.classList.toggle('dark', dark);
+  themeBtn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+  themeIcon.textContent = dark ? '☀' : '☾';
+  themeLabel.textContent = dark ? 'Light' : 'Dark';
+}
+themeBtn.addEventListener('click', () => {
+  dark = !dark;
+  try {
+    localStorage.setItem('hoDark', dark ? '1' : '0');
+  } catch (e) {}
+  applyTheme();
+});
+function norm(s) {
+  return (s || '').toString().toLowerCase().replace(/[ً-ْـ]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/[^a-z0-9\u0600-\u06FF\s]/g, ' ').replace(/\s+/g, ' ').trim();
+}
+function escapeHtml(s) {
+  return String(s == null ? '' : s).replace(/[&<>"]/g, c => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;'
+  })[c]);
+}
+function haversineKm(a, b) {
+  const R = 6371;
+  const dLat = (b.lat - a.lat) * Math.PI / 180;
+  const dLng = (b.lng - a.lng) * Math.PI / 180;
+  const s = Math.sin(dLat / 2) ** 2 + Math.cos(a.lat * Math.PI / 180) * Math.cos(b.lat * Math.PI / 180) * Math.sin(dLng / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(s));
+}
+function parseCoords(text) {
+  const tx = text.trim();
+  let m = tx.match(/!3d(-?\d+\.?\d*)!4d(-?\d+\.?\d*)/);
+  if (m) return {
+    lat: parseFloat(m[1]),
+    lng: parseFloat(m[2])
+  };
+  m = tx.match(/@(-?\d+\.?\d*),(-?\d+\.?\d*)/);
+  if (m) return {
+    lat: parseFloat(m[1]),
+    lng: parseFloat(m[2])
+  };
+  m = tx.match(/[?&]q=(-?\d+\.?\d*)[,+%2C]+(-?\d+\.?\d*)/i);
+  if (m) return {
+    lat: parseFloat(m[1]),
+    lng: parseFloat(m[2])
+  };
+  m = tx.match(/[?&]ll=(-?\d+\.?\d*)[,+%2C]+(-?\d+\.?\d*)/i);
+  if (m) return {
+    lat: parseFloat(m[1]),
+    lng: parseFloat(m[2])
+  };
+  m = tx.match(/^(-?\d+\.?\d*)[,\s]+(-?\d+\.?\d*)$/);
+  if (m) return {
+    lat: parseFloat(m[1]),
+    lng: parseFloat(m[2])
+  };
+  return null;
+}
+function kmLabel(km) {
+  if (km < 1) return Math.round(km * 1000) + ' m';
+  return km.toFixed(1) + ' km';
+}
+function inPoly(p, poly) {
+  let c = false;
+  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+    const yi = poly[i][0],
+      xi = poly[i][1],
+      yj = poly[j][0],
+      xj = poly[j][1];
+    if (yi > p.lat !== yj > p.lat && p.lng < (xj - xi) * (p.lat - yi) / (yj - yi) + xi) c = !c;
+  }
+  return c;
+}
+function showError(title, msg) {
+  errorTitle.textContent = title;
+  errorMsg.textContent = msg;
+  errorBox.style.display = 'block';
+}
+function renderList() {
+  const q = norm(searchInput.value);
+  const words = q.split(' ').filter(Boolean);
+  const items = OFFICES.filter(o => {
+    const hay = norm(o.name + ' ' + o.nb + ' ' + o.zone + ' ' + (o.worker || '') + ' ' + (o.worker2 || ''));
+    return words.every(w => hay.indexOf(w) !== -1);
+  });
+  const zoneOrder = z => {
+    const m = String(z).match(/\d+/);
+    return m ? parseInt(m[0], 10) : 99;
+  };
+  items.sort((a, b) => zoneOrder(a.zone) - zoneOrder(b.zone));
+  clearSearch.style.display = searchInput.value ? 'flex' : 'none';
+  countLabel.textContent = words.length ? items.length + ' of ' + OFFICES.length + ' HOs' : OFFICES.length + ' HOs';
+  if (!items.length) {
+    officeList.innerHTML = '<div class="empty">No HO matches that search.</div>';
+    return;
+  }
+  let html = '',
+    lastZone = null;
+  items.forEach(o => {
+    if (o.zone !== lastZone) {
+      html += '<div class="zh">' + escapeHtml(o.zone) + '</div>';
+      lastZone = o.zone;
+    }
+    html += '<button type="button" class="item' + (o.name === selectedName ? ' sel' : '') + '" data-n="' + OFFICES.indexOf(o) + '"><span><span class="nm">' + escapeHtml(o.name) + '</span><small>' + escapeHtml(o.nb) + '</small></span><span class="chev" aria-hidden="true">›</span></button>';
+  });
+  officeList.innerHTML = html;
+}
+searchInput.addEventListener('input', renderList);
+clearSearch.addEventListener('click', () => {
+  searchInput.value = '';
+  renderList();
+  searchInput.focus();
+});
+officeList.addEventListener('click', e => {
+  const b = e.target.closest('.item');
+  if (!b) return;
+  const o = OFFICES[parseInt(b.getAttribute('data-n'), 10)];
+  selectedName = o.name;
+  errorBox.style.display = 'none';
+  lastView = {
+    o: o,
+    km: null,
+    ranked: null,
+    hospNote: ''
+  };
+  renderOffice(lastView);
+  renderList();
+  resultBox.scrollIntoView({
+    behavior: 'smooth',
+    block: 'start'
+  });
+});
+function factRow(k, vHtml) {
+  return '<div class="fact"><div class="k">' + escapeHtml(k) + '</div><div class="v">' + vHtml + '</div></div>';
+}
+function renderOffice(v) {
+  const o = v.o;
+  document.getElementById('resH').textContent = v.km === null ? 'HO details' : 'Nearest HO';
+  const hn = document.getElementById('hospNote');
+  hn.textContent = v.hospNote || '';
+  hn.style.display = v.hospNote ? 'block' : 'none';
+  document.getElementById('officeName').textContent = o.name;
+  document.getElementById('officeArea').textContent = o.zone + ' · ' + o.nb;
+  const pill = document.getElementById('distPill');
+  if (v.km === null) pill.style.display = 'none';else {
+    pill.style.display = '';
+    pill.textContent = 'About ' + kmLabel(v.km) + ' away';
+  }
+  let factsHtml = '';
+  factsHtml += factRow('POC Name', escapeHtml(o.worker || 'Unknown'));
+  factsHtml += factRow('Phone', escapeHtml(o.phone || 'Unknown'));
+  if (o.worker2) {
+    factsHtml += factRow('2nd POC Name', escapeHtml(o.worker2));
+    factsHtml += factRow('2nd POC Phone', escapeHtml(o.phone2 || 'Unknown'));
+  }
+  const commHtml = o.comm === null || o.comm === undefined ? '<span class="pill pill-grey">Unknown</span>' : '<span class="pill pill-teal">' + escapeHtml(o.comm + ' EGP') + '</span>';
+  factsHtml += factRow('Commission', commHtml);
+  let famHtml;
+  if (o.fam === 'Yes') famHtml = '<span class="pill pill-amber">Yes</span>';else if (o.fam === 'No') famHtml = '<span class="pill pill-green">No</span>';else famHtml = '<span class="pill pill-grey">Unknown</span>';
+  factsHtml += factRow('First Degree Needed?', famHtml);
+  if (o.note) factsHtml += factRow('Note', escapeHtml(o.note));
+  document.getElementById('factsBody').innerHTML = factsHtml;
+  const callBtn = document.getElementById('callBtn');
+  const waBtn = document.getElementById('waBtn');
+  const callLabel = document.getElementById('callLabel');
+  const waLabel = document.getElementById('waLabel');
+  if (o.phone) {
+    callBtn.href = 'tel:+2' + o.phone;
+    callBtn.style.display = '';
+  } else callBtn.style.display = 'none';
+  if (o.phone) {
+    waBtn.href = 'https://wa.me/2' + o.phone;
+    waBtn.style.display = '';
+  } else waBtn.style.display = 'none';
+  document.querySelectorAll('.poc2extra').forEach(el => el.remove());
+  if (o.worker2 && o.phone2) {
+    callLabel.textContent = 'Call the POC (' + o.worker + ')';
+    waLabel.textContent = 'WhatsApp the POC (' + o.worker + ')';
+    const mb = document.getElementById('mapBtn');
+    const div = document.createElement('div');
+    div.className = 'contactDiv poc2extra';
+    div.textContent = 'Second contact';
+    mb.parentNode.insertBefore(div, mb);
+    [['btn btn-call poc2extra', 'tel:+2' + o.phone2, 'Call the POC (' + o.worker2 + ')', ''], ['btn btn-wa poc2extra', 'https://wa.me/2' + o.phone2, 'WhatsApp the POC (' + o.worker2 + ')', '_blank']].forEach(d => {
+      const a = document.createElement('a');
+      a.className = d[0];
+      a.href = d[1];
+      a.textContent = d[2];
+      if (d[3]) {
+        a.target = d[3];
+        a.rel = 'noopener';
+      }
+      mb.parentNode.insertBefore(a, mb);
+    });
+  } else {
+    callLabel.textContent = 'Call the POC';
+    waLabel.textContent = 'WhatsApp the POC';
+  }
+  const mapBtn = document.getElementById('mapBtn');
+  if (o.map) {
+    mapBtn.href = o.map;
+    mapBtn.style.display = '';
+  } else mapBtn.style.display = 'none';
+  let next = '';
+  const r = v.ranked;
+  if (r && r.length > 1) {
+    next = 'Next nearest HOs: ' + r[1].o.name + ' (' + kmLabel(r[1].km) + ')';
+    if (r[2]) next += ', then ' + r[2].o.name + ' (' + kmLabel(r[2].km) + ')';
+    next += '.';
+  }
+  document.getElementById('nextLine').textContent = next;
+  resultBox.style.display = 'block';
+}
+function locate(pos) {
+  let ranked = OFFICES.map(o => ({
+    o,
+    km: haversineKm(pos, o)
+  })).sort((a, b) => a.km - b.km);
+  let hospNote = '';
+  let near = null;
+  HOSPITALS.forEach(h => {
+    const d = haversineKm(pos, h);
+    if (d <= HOSPITAL_RADIUS_KM && (!near || d < near.d)) near = {
+      h: h,
+      d: d
+    };
+  });
+  if (near) {
+    const own = near.h.o.map(n => ranked.find(r => r.o.name === n)).filter(Boolean);
+    if (own.length) {
+      const first = ranked[0];
+      hospNote = "You're at " + near.h.n + '. This hospital belongs to ' + own[0].o.name;
+      hospNote += first === own[0] ? '.' : ', even though ' + first.o.name + ' is closer (' + kmLabel(first.km) + ' away).';
+      ranked = own.concat(ranked.filter(r => own.indexOf(r) === -1));
+    }
+  }
+  if (!near) {
+    const ar = AREAS.find(a => a.polys.some(r => inPoly(pos, r)));
+    if (ar) {
+      const own = ar.o.map(n => ranked.find(r => r.o.name === n)).filter(Boolean);
+      if (own.length) {
+        const first = ranked[0];
+        hospNote = ar.n + ' belongs to ' + own[0].o.name;
+        hospNote += first === own[0] ? '.' : ', even though ' + first.o.name + ' is closer (' + kmLabel(first.km) + ' away).';
+        ranked = own.concat(ranked.filter(r => own.indexOf(r) === -1));
+      }
+    }
+  }
+  ranked = ranked.slice(0, 3);
+  errorBox.style.display = 'none';
+  selectedName = ranked[0].o.name;
+  lastView = {
+    o: ranked[0].o,
+    km: ranked[0].km,
+    ranked: ranked,
+    hospNote: hospNote
+  };
+  renderOffice(lastView);
+  renderList();
+  resultBox.scrollIntoView({
+    behavior: 'smooth',
+    block: 'start'
+  });
+}
+geoBtn.addEventListener('click', () => {
+  if (!('geolocation' in navigator)) {
+    showError('Location unavailable', "This browser doesn't support location. Paste a Google Maps link below.");
+    return;
+  }
+  geoBtn.disabled = true;
+  geoLabel.textContent = 'Locating...';
+  navigator.geolocation.getCurrentPosition(p => {
+    geoBtn.disabled = false;
+    geoLabel.textContent = 'Use my current location';
+    locate({
+      lat: p.coords.latitude,
+      lng: p.coords.longitude
+    });
+  }, () => {
+    geoBtn.disabled = false;
+    geoLabel.textContent = 'Use my current location';
+    showError('Location unavailable', 'The browser refused to share your location. Open the place in Google Maps and paste the link below instead.');
+  }, {
+    enableHighAccuracy: true,
+    timeout: 10000
+  });
+});
+goBtn.addEventListener('click', async () => {
+  const text = linkInput.value.trim();
+  const coords = parseCoords(text);
+  if (coords) {
+    locate(coords);
+    return;
+  }
+  if (/^(https?:\/\/)?[^\s]*(goo\.gl|google\.[a-z.]+)\//i.test(text)) {
+    goBtn.disabled = true;
+    goBtn.textContent = 'Reading link...';
+    errorBox.style.display = 'none';
+    try {
+      const ctl = new AbortController();
+      const timer = setTimeout(() => ctl.abort(), 20000);
+      const r = await fetch(RESOLVER + '?url=' + encodeURIComponent(text), {
+        signal: ctl.signal
+      });
+      clearTimeout(timer);
+      const d = await r.json();
+      if (d && d.ok && isFinite(d.lat) && isFinite(d.lng)) {
+        goBtn.disabled = false;
+        goBtn.textContent = 'Find HO';
+        locate({
+          lat: d.lat,
+          lng: d.lng
+        });
+        return;
+      }
+    } catch (e) {}
+    goBtn.disabled = false;
+    goBtn.textContent = 'Find HO';
+    const normUrl = u => String(u || '').trim().toLowerCase().replace(/^https?:\/\//, '').split('?')[0].replace(/\/+$/, '');
+    const known = OFFICES.find(o => o.map && o.lat != null && normUrl(o.map) === normUrl(text));
+    if (known) {
+      locate({
+        lat: known.lat,
+        lng: known.lng
+      });
+      return;
+    }
+    showError("Couldn't read that link", "Try 'Use my current location' above, or open the link in Google Maps, copy the full address bar link (or long-press the pin and copy the coordinates), and paste it here.");
+    return;
+  }
+  showError("Can't read that", 'Paste a Google Maps link or type coordinates like 30.0444, 31.2357.');
+});
+linkInput.addEventListener('keydown', e => {
+  if (e.key === 'Enter') goBtn.click();
+});
+applyTheme();
+renderList();
+</script>
+</body>
+</html>
